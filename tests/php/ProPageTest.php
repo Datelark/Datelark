@@ -99,7 +99,7 @@ class ProPageTest extends TestCase {
 	public function test_row_link_sits_next_to_the_donate_link(): void {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		$meta = apply_filters( 'plugin_row_meta', array( 'Version 1.1.0' ), plugin_basename( DATELARK_FILE ), array(), 'all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core hook.
-		$this->assertStringContainsString( 'ko-fi.com', $meta[ count( $meta ) - 2 ] );
+		$this->assertStringContainsString( 'datelark.net/donate', $meta[ count( $meta ) - 2 ] );
 		$this->assertStringContainsString( 'Get Pro', $meta[ count( $meta ) - 1 ] );
 	}
 
