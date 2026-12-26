@@ -45,7 +45,7 @@ Classic themes keep their own page layouts. Datelark adds:
 
 The calendar and list blocks work in any page that uses the block editor.
 
-To move the details somewhere else in a classic theme, a developer can turn off the automatic details with the `datelark_inject_details` filter and print them where they like with the `datelark_event_details()` function. This also turns off the links to the previous and next event. See the [developer hooks](https://github.com/ElevenMou/Datelark/blob/main/docs/extending.md).
+To move the details somewhere else in a classic theme, a developer can turn off the automatic details with the `datelark_inject_details` filter and print them where they like with the `datelark_event_details()` function. This also turns off the links to the previous and next event. See the [developer hooks](https://github.com/Datelark/Datelark/blob/main/docs/extending.md).
 
 ## Which kind of theme do I have?
 

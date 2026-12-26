@@ -16,7 +16,7 @@ Datelark is complete on its own, and everything in it stays free. **Datelark Pro
 | **Custom fields** | Your own event fields, such as age range or dress code | [Custom fields](/docs/pro/custom-fields/) |
 | **Submit Event form** | Visitors send events that wait for your review | [Submit Event form](/docs/pro/submit-form/) |
 
-Datelark Pro needs the free Datelark plugin (version 1.1.0 or newer), installed and active. It is sold by Moussa Saidi through Freemius, which handles payment, tax and licenses.
+Datelark Pro needs the free Datelark plugin (version 1.1.0 or newer), installed and active. It is sold by the Datelark team through Freemius, which handles payment, tax and licenses.
 
 ## What the license brings
 
@@ -27,7 +27,7 @@ Pro's features **keep working** if your license expires or you never activate on
 
 ## Plans and price
 
-Licenses are for 1 site, 5 sites or unlimited sites, paid yearly or monthly. See the current prices on the [Datelark site](https://datelark.moussasaidi.dev/#pro) or in **Datelark > Get Pro** in your dashboard. Every purchase has a **14-day refund**. See the [terms](https://datelark.moussasaidi.dev/terms.html).
+Licenses are for 1 site, 5 sites or unlimited sites, paid yearly or monthly. See the current prices on the [Datelark site](https://datelark.net/#pro) or in **Datelark > Get Pro** in your dashboard. Every purchase has a **14-day refund**. See the [terms](https://datelark.net/terms.html).
 
 ## Is Pro right for me?
 

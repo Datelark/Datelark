@@ -7,6 +7,10 @@ sidebar:
 
 ## Datelark (free)
 
+### 1.12.1
+
+- **Changed:** the website and this guide moved to [datelark.net](https://datelark.net/), and the code to [github.com/Datelark/Datelark](https://github.com/Datelark/Datelark). The old addresses still work.
+
 ### 1.12.0
 
 - **New:** an [open layout](/docs/display/calendar-block/#layout) for the calendar. The search and the views share one bar, a **Today** button sits beside the arrows, and the List view has month headings, a column for the date, and each event's photo, address and a short text. New calendars have it. Calendars you already have stay as they are until you change **Layout**.
@@ -162,6 +166,10 @@ If you use a page cache, empty it after the update.
 First public release: events, venues, organizers and categories; repeating events; Event Calendar (Month), Upcoming Events and Event Details blocks; single-field blocks and patterns; Add to calendar and subscribe feeds; event data for Google; importer from The Events Calendar.
 
 ## Datelark Pro
+
+### 1.2.1
+
+- **Changed:** the plugin's website link leads to datelark.net.
 
 ### 1.2.0
 

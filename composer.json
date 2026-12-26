@@ -1,5 +1,5 @@
 {
-	"name": "moussasaidi/datelark",
+	"name": "datelark/datelark",
 	"description": "A light, block-editor-first events calendar for WordPress.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",

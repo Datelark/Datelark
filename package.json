@@ -1,9 +1,9 @@
 {
 	"name": "datelark",
-	"version": "1.12.0",
+	"version": "1.12.1",
 	"private": true,
 	"description": "A light, block-editor-first events calendar for WordPress.",
-	"author": "Moussa Saidi",
+	"author": "Datelark",
 	"license": "GPL-2.0-or-later",
 	"engines": {
 		"node": ">=26"

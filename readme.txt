@@ -1,11 +1,11 @@
 === Datelark ===
 Contributors: elevenmou
-Donate link: https://ko-fi.com/moussasaidi
+Donate link: https://datelark.net/donate
 Tags: events, calendar, event calendar, recurring events, ical
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.12.0
+Stable tag: 1.12.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ A light events calendar made for the block editor: repeating events, month, list
 
 Datelark is an events calendar built for the block editor. It adds events, venues and organizers to your site and shows them with blocks that take your theme's colors and fonts.
 
-Documentation: [the Datelark user guide](https://datelark.moussasaidi.dev/docs/) explains every screen and block.
+Documentation: [the Datelark user guide](https://datelark.net/docs/) explains every screen and block.
 
 = Events that repeat =
 
@@ -61,7 +61,7 @@ No page builder, no notices outside Datelark's own screens, no tracking. The cal
 
 = Datelark Pro =
 
-Datelark is complete on its own and stays free. Datelark Pro is a separate plugin, sold by Moussa Saidi, that adds a week view, a photo view, a filter bar, a public event submission form and custom fields. See Datelark > Get Pro.
+Datelark is complete on its own and stays free. Datelark Pro is a separate plugin, sold by the Datelark team, that adds a week view, a photo view, a filter bar, a public event submission form and custom fields. See Datelark > Get Pro.
 
 == Installation ==
 
@@ -72,13 +72,13 @@ Datelark is complete on its own and stays free. Datelark Pro is a separate plugi
 
 Your events are also listed at yoursite.com/events/.
 
-Until Datelark is listed on WordPress.org, download datelark.zip from [GitHub](https://github.com/ElevenMou/Datelark/releases) and upload it under Plugins > Add New Plugin > Upload Plugin.
+Until Datelark is listed on WordPress.org, download datelark.zip from [GitHub](https://github.com/Datelark/Datelark/releases) and upload it under Plugins > Add New Plugin > Upload Plugin.
 
 == Frequently Asked Questions ==
 
 = Where is the documentation? =
 
-In the [Datelark user guide](https://datelark.moussasaidi.dev/docs/).
+In the [Datelark user guide](https://datelark.net/docs/).
 
 = Can I move my events from another calendar plugin? =
 
@@ -104,7 +104,7 @@ Yes. Block themes get templates for events, and classic themes show the event de
 
 = How do I report a security issue? =
 
-Please email contact@moussasaidi.dev and do not post it in the forums. You will get an answer within 7 days.
+Please email security@datelark.net and do not post it in the forums. You will get an answer within 7 days.
 
 == Screenshots ==
 
@@ -133,13 +133,16 @@ Datelark stores no personal data about your visitors and sets no cookies. Its fe
 
 == Building from source ==
 
-The compiled scripts and styles in the build folder are made from the files in the src folder, which ships with the plugin, using @wordpress/scripts. To build them yourself, run `npm install` and then `npm run build` in the plugin folder. The PHP code needs no build step. The source, build tools and tests are at [github.com/ElevenMou/Datelark](https://github.com/ElevenMou/Datelark).
+The compiled scripts and styles in the build folder are made from the files in the src folder, which ships with the plugin, using @wordpress/scripts. To build them yourself, run `npm install` and then `npm run build` in the plugin folder. The PHP code needs no build step. The source, build tools and tests are at [github.com/Datelark/Datelark](https://github.com/Datelark/Datelark).
 
 == Trademark ==
 
-Datelark's code is free software under the GPL. The Datelark name and logo are trademarks of Moussa Saidi and are not covered by the GPL.
+Datelark's code is free software under the GPL. The Datelark name and logo are not covered by the GPL.
 
 == Changelog ==
+
+= 1.12.1 =
+* Changed: Datelark's website and user guide moved to datelark.net, and its code to github.com/Datelark/Datelark. The links in the plugin lead there. The old addresses still work.
 
 = 1.12.0 =
 * New: an open layout, with photos and short texts in the List view. Older calendars: choose it in the block.
@@ -153,6 +156,9 @@ Datelark's code is free software under the GPL. The Datelark name and logo are t
 Older versions and changes for developers are in changelog.txt.
 
 == Upgrade Notice ==
+
+= 1.12.1 =
+New website address, datelark.net. Nothing changes in your calendar.
 
 = 1.12.0 =
 An open layout with photos in the List view. Calendars you already have stay as they are.

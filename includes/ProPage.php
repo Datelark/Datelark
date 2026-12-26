@@ -34,7 +34,7 @@ final class ProPage {
 	/**
 	 * More about Pro on the plugin's site.
 	 */
-	public const LEARN_MORE_URL = 'https://datelark.moussasaidi.dev/#pro';
+	public const LEARN_MORE_URL = 'https://datelark.net/#pro';
 
 	/**
 	 * Price shown on the page. Change it here when the plans change.

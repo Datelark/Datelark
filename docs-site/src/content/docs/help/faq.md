@@ -47,4 +47,4 @@ A public, read-only REST route lists event dates. See [REST API](/docs/reference
 
 ## Where do I suggest a feature?
 
-In [GitHub Discussions](https://github.com/ElevenMou/Datelark/discussions). Ideas from users shape what comes next.
+In [GitHub Discussions](https://github.com/Datelark/Datelark/discussions). Ideas from users shape what comes next.

@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://datelark.moussasaidi.dev/sitemap.xml
-Sitemap: https://datelark.moussasaidi.dev/docs/sitemap-index.xml
+Sitemap: https://datelark.net/sitemap.xml
+Sitemap: https://datelark.net/docs/sitemap-index.xml

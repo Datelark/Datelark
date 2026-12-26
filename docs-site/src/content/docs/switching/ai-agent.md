@@ -27,7 +27,7 @@ Back up your site first. Start the agent in your WordPress folder, allow it to r
 
 ```text
 Move this WordPress site from The Events Calendar to Datelark. Work with WP-CLI.
-Guide: https://datelark.moussasaidi.dev/docs/switching/ai-agent/
+Guide: https://datelark.net/docs/switching/ai-agent/
 
 Rules:
 - Ask me before every step marked ASK, and wait for my answer.
@@ -39,7 +39,7 @@ Rules:
 1. Check that WordPress is 6.9 or newer and PHP is 8.1 or newer. ASK me whether
    I have a backup of the files and the database.
 2. ASK, then install Datelark and keep The Events Calendar active:
-   wp plugin install https://github.com/ElevenMou/Datelark/releases/latest/download/datelark.zip --activate
+   wp plugin install https://github.com/Datelark/Datelark/releases/latest/download/datelark.zip --activate
 3. Run "wp user list --role=administrator --fields=ID,user_login" and ASK me which administrator to work
    as. Use it as <admin> below.
 4. Dry run, which writes nothing:

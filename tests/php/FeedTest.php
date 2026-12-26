@@ -242,9 +242,9 @@ class FeedTest extends TestCase {
 
 		$meta = Privacy::row_meta( array(), plugin_basename( DATELARK_FILE ) );
 		$this->assertCount( 2, $meta );
-		$this->assertStringContainsString( 'href="https://datelark.moussasaidi.dev/docs/"', $meta[0] );
+		$this->assertStringContainsString( 'href="https://datelark.net/docs/"', $meta[0] );
 		$this->assertStringContainsString( '>Documentation<', $meta[0] );
-		$this->assertStringContainsString( 'href="https://ko-fi.com/moussasaidi"', $meta[1] );
+		$this->assertStringContainsString( 'href="https://datelark.net/donate"', $meta[1] );
 		$this->assertSame( array(), Privacy::row_meta( array(), 'other/other.php' ) );
 	}
 

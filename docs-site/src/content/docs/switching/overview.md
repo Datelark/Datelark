@@ -25,7 +25,7 @@ Keep The Events Calendar installed (deactivated) for a few weeks, so you can go 
 
 Do you work with an AI agent such as Claude or ChatGPT? From version 1.11 it can [do the switch with you](/docs/switching/ai-agent/).
 
-No technical person at your club, school or charity? Datelark's maker can [move your calendar for free](https://datelark.moussasaidi.dev/free-calendar-move.html).
+No technical person at your club, school or charity? The Datelark team can [move your calendar for free](https://datelark.net/free-calendar-move.html).
 
 ## What is copied
 

@@ -17,7 +17,7 @@ Datelark has no other requirements: no page builder, no extra plugin, no account
 
 Datelark is waiting for its WordPress.org listing. Until then, you install it from a zip file:
 
-1. Open the [latest Datelark release on GitHub](https://github.com/ElevenMou/Datelark/releases/latest) and download **datelark.zip**. Do not download "Source code": that is the developer copy and is not ready to install.
+1. Open the [latest Datelark release on GitHub](https://github.com/Datelark/Datelark/releases/latest) and download **datelark.zip**. Do not download "Source code": that is the developer copy and is not ready to install.
 2. In your WordPress dashboard, go to **Plugins > Add New Plugin** and click **Upload Plugin** at the top.
 3. Click **Choose file**, pick `datelark.zip`, then click **Install Now**.
 4. Click **Activate Plugin**.
