@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9324b97d726133aca72751ba488b4ffd",
+    "content-hash": "98d77dcae2921fc07ee238ab6c1d8c15",
     "packages": [
         {
             "name": "rlanvin/php-rrule",

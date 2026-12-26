@@ -1,4 +1,4 @@
-// Datelark user documentation, published at https://datelark.moussasaidi.dev/docs/.
+// Datelark user documentation, published at https://datelark.net/docs/.
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
@@ -8,7 +8,7 @@ const section = ( label, directory ) => ( {
 } );
 
 export default defineConfig( {
-	site: 'https://datelark.moussasaidi.dev',
+	site: 'https://datelark.net',
 	base: '/docs',
 	trailingSlash: 'always',
 	integrations: [
@@ -23,12 +23,12 @@ export default defineConfig( {
 				{
 					icon: 'github',
 					label: 'GitHub',
-					href: 'https://github.com/ElevenMou/Datelark',
+					href: 'https://github.com/Datelark/Datelark',
 				},
 			],
 			editLink: {
 				baseUrl:
-					'https://github.com/ElevenMou/Datelark/edit/main/docs-site/',
+					'https://github.com/Datelark/Datelark/edit/main/docs-site/',
 			},
 			lastUpdated: false,
 			head: [
@@ -54,7 +54,7 @@ export default defineConfig( {
 				section( 'Search engines, privacy and speed', 'seo-privacy' ),
 				section( 'Help', 'help' ),
 				section( 'Reference', 'reference' ),
-				{ label: 'Back to datelark site', link: 'https://datelark.moussasaidi.dev/' },
+				{ label: 'Back to datelark site', link: 'https://datelark.net/' },
 			],
 		} ),
 	],

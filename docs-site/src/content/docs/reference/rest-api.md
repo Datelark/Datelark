@@ -34,4 +34,4 @@ Events, venues and organizers are also in WordPress's normal REST routes (`/wp/v
 
 ## Hooks for developers
 
-Datelark has stable filters and actions for add-ons: views, queries, details rows, calendar links, binding fields and more. They are documented in [docs/extending.md](https://github.com/ElevenMou/Datelark/blob/main/docs/extending.md) on GitHub.
+Datelark has stable filters and actions for add-ons: views, queries, details rows, calendar links, binding fields and more. They are documented in [docs/extending.md](https://github.com/Datelark/Datelark/blob/main/docs/extending.md) on GitHub.

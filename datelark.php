@@ -1,12 +1,13 @@
 <?php
 /**
  * Plugin Name:       Datelark
- * Plugin URI:        https://github.com/ElevenMou/Datelark
+ * Plugin URI:        https://datelark.net/
  * Description:       A light, block-editor-first events calendar with recurring events, month and list blocks, and calendar export.
- * Version:           1.12.0
+ * Version:           1.12.1
  * Requires at least: 6.9
  * Requires PHP:      8.1
- * Author:            Moussa Saidi
+ * Author:            Datelark
+ * Author URI:        https://datelark.net/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       datelark
@@ -16,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DATELARK_VERSION', '1.12.0' );
+define( 'DATELARK_VERSION', '1.12.1' );
 define( 'DATELARK_FILE', __FILE__ );
 define( 'DATELARK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DATELARK_URL', plugin_dir_url( __FILE__ ) );

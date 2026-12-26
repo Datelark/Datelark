@@ -6,7 +6,7 @@ Repeating events are included. Calendars take your theme's colors and fonts. Mov
 
 [![Watch the 40-second Datelark video on YouTube](.github/video-thumbnail.jpg)](https://youtu.be/Y3ZiHYqDzY4)
 
-**[Download Datelark](https://github.com/ElevenMou/Datelark/releases/latest/download/datelark.zip)** · [Website](https://datelark.moussasaidi.dev/) · [Documentation](https://datelark.moussasaidi.dev/docs/) · [Try it in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/ElevenMou/Datelark/main/playground/blueprint.json) · [Release notes](https://github.com/ElevenMou/Datelark/releases/latest) · [Questions and ideas](https://github.com/ElevenMou/Datelark/discussions)
+**[Download Datelark](https://github.com/Datelark/Datelark/releases/latest/download/datelark.zip)** · [Website](https://datelark.net/) · [Documentation](https://datelark.net/docs/) · [Try it in your browser](https://playground.wordpress.net/?blueprint-url=https://datelark.net/playground/blueprint.json) · [Release notes](https://github.com/Datelark/Datelark/releases/latest) · [Questions and ideas](https://github.com/Datelark/Datelark/discussions)
 
 ## What you get
 
@@ -22,7 +22,7 @@ Repeating events are included. Calendars take your theme's colors and fonts. Mov
 
 ## Install
 
-1. [Download datelark.zip](https://github.com/ElevenMou/Datelark/releases/latest/download/datelark.zip).
+1. [Download datelark.zip](https://github.com/Datelark/Datelark/releases/latest/download/datelark.zip).
 2. In WordPress, go to **Plugins > Add New Plugin > Upload Plugin**, choose the file, then **Install Now** and **Activate**.
 3. Go to **Datelark > Add New Event**, set the date in the **Event details** panel and publish.
 4. Add the **Event Calendar (Month)** or **Upcoming Events** block to any page, or use the "Events page" pattern. Your events are also listed at `yoursite.com/events/`.
@@ -42,11 +42,11 @@ Tickets are not copied. For big sites, run `wp datelark import-tec` from the com
 
 ## Help and feedback
 
-- Questions, ideas and "how do I...": [Discussions](https://github.com/ElevenMou/Datelark/discussions)
-- Something broken: [open an issue](https://github.com/ElevenMou/Datelark/issues)
-- Security problems: email contact@moussasaidi.dev instead of posting in public. See [SECURITY.md](SECURITY.md).
+- Questions, ideas and "how do I...": [Discussions](https://github.com/Datelark/Datelark/discussions)
+- Something broken: [open an issue](https://github.com/Datelark/Datelark/issues)
+- Security problems: email security@datelark.net instead of posting in public. See [SECURITY.md](SECURITY.md).
 
-If Datelark saves you time, you can support it on [Ko-fi](https://ko-fi.com/moussasaidi).
+If Datelark saves you time, you can support it on [Ko-fi](https://datelark.net/donate).
 
 ## For developers
 
@@ -54,4 +54,4 @@ Running Datelark from source, building it and running its tests: [docs/developme
 
 ## License
 
-GPL-2.0-or-later. The Datelark name and logo are trademarks of Moussa Saidi and are not covered by the code license.
+GPL-2.0-or-later. The Datelark name and logo are not covered by the code license.

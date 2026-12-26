@@ -19,12 +19,12 @@ final class Privacy {
 	 * Where people can support Datelark. Shown on the Plugins screen and in
 	 * the readme's "Donate link".
 	 */
-	public const DONATE_URL = 'https://ko-fi.com/moussasaidi';
+	public const DONATE_URL = 'https://datelark.net/donate';
 
 	/**
 	 * The user guide. Shown on the Plugins screen and in the readme.
 	 */
-	public const DOCS_URL = 'https://datelark.moussasaidi.dev/docs/';
+	public const DOCS_URL = 'https://datelark.net/docs/';
 
 	/**
 	 * Registers hooks.

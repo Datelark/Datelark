@@ -3,6 +3,9 @@ Datelark changelog
 
 Every version, newest first. readme.txt holds the current version only.
 
+= 1.12.1 =
+* Changed: Datelark's website and user guide moved to datelark.net, and its code to github.com/Datelark/Datelark. The links in the plugin lead there. The old addresses still work.
+
 = 1.12.0 =
 * New: an open layout for the calendar. The search and the views share one bar, a Today button sits beside the arrows, and the List view has month headings, a column for the date, and the photo, address and a short text of each event. New calendars have it. Calendars you already have stay compact until you set Layout to Open. The shortcode has `layout="open"`.
 * For developers: the open layout has its own stylesheet, `datelark-calendar-open`, loaded only with a calendar that uses it. See docs/extending.md.

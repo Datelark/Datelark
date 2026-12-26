@@ -38,6 +38,6 @@ A repeating event that you changed with [Change this and later dates](/docs/even
 ## Change or remove the links
 
 - **Block themes:** move, restyle or delete the block in the *Single event* template. It has settings for colors, text size and spacing.
-- **Classic themes:** a developer can change or remove them with a few lines of code. See [the developer guide](https://github.com/ElevenMou/Datelark/blob/main/docs/extending.md#event-details).
+- **Classic themes:** a developer can change or remove them with a few lines of code. See [the developer guide](https://github.com/Datelark/Datelark/blob/main/docs/extending.md#event-details).
 
 Some classic themes also print their own "Previous post" and "Next post" links on every page. Those follow the day you published each event, not the event's date. The theme decides whether they show.

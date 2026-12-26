@@ -81,6 +81,6 @@ The same ways work for the map.
 
 - **For one venue:** empty the phone or website field in the venue.
 - **Block themes:** turn the setting off in the Event Details block. To do it for all events at once, edit the block in the *Single event* template (**Appearance > Editor > Templates**).
-- **Classic themes:** a developer can remove them with a few lines of code. See [the developer guide](https://github.com/ElevenMou/Datelark/blob/main/docs/extending.md#event-details).
+- **Classic themes:** a developer can remove them with a few lines of code. See [the developer guide](https://github.com/Datelark/Datelark/blob/main/docs/extending.md#event-details).
 
 For more control over the design, use the [single-field blocks](/docs/display/field-blocks/) instead, each placing one piece of information.

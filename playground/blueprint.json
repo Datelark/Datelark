@@ -3,7 +3,7 @@
 	"meta": {
 		"title": "Datelark demo",
 		"description": "Datelark from its latest GitHub release, with a few sample events.",
-		"author": "elevenmou"
+		"author": "datelark"
 	},
 	"landingPage": "/calendar/",
 	"preferredVersions": {
@@ -30,7 +30,7 @@
 			"step": "installPlugin",
 			"pluginData": {
 				"resource": "url",
-				"url": "https://github.com/ElevenMou/Datelark/releases/latest/download/datelark.zip"
+				"url": "https://github.com/Datelark/Datelark/releases/latest/download/datelark.zip"
 			},
 			"options": {
 				"activate": true
