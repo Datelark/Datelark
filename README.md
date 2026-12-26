@@ -4,7 +4,7 @@ A free, light events calendar for WordPress, made for the block editor.
 
 Repeating events are included. Calendars take your theme's colors and fonts. Moving from The Events Calendar takes one click, with a dry run first, an undo button, and the old plugin's data left untouched.
 
-[![Watch the 32-second Datelark video on YouTube](.github/video-thumbnail.jpg)](https://youtu.be/qn0dVJ3H8Yw)
+[![Watch the 40-second Datelark video on YouTube](.github/video-thumbnail.jpg)](https://youtu.be/Y3ZiHYqDzY4)
 
 **[Download Datelark](https://github.com/ElevenMou/Datelark/releases/latest/download/datelark.zip)** · [Website](https://datelark.moussasaidi.dev/) · [Documentation](https://datelark.moussasaidi.dev/docs/) · [Try it in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/ElevenMou/Datelark/main/playground/blueprint.json) · [Release notes](https://github.com/ElevenMou/Datelark/releases/latest) · [Questions and ideas](https://github.com/ElevenMou/Datelark/discussions)
 
@@ -18,7 +18,7 @@ Repeating events are included. Calendars take your theme's colors and fonts. Mov
 - **Calendar apps**: "Add to Google Calendar" and .ics links on each date, and subscribe feeds for all events or one category that Google Calendar, Apple Calendar and Outlook keep up to date.
 - **Search engines**: schema.org event data on every date, working with Yoast SEO and Rank Math.
 - **Time zones**: each event keeps its own, and calendar apps show it at the right local time.
-- **Light**: no page builder, no notices outside Datelark's own screens, no tracking. The month calendar loads about 1.4 KB of script, and the search box about 1.2 KB.
+- **Light**: no page builder, no notices outside Datelark's own screens, no tracking. The calendar loads about 2.2 KB of script, and the search box about 1.2 KB.
 
 ## Install
 
