@@ -42,6 +42,11 @@ export default defineConfig( {
 							'{"token": "24295453ea8a48cabe668f20ac566788"}',
 					},
 				},
+				// PostHog without cookies: the landing page's script, site/analytics.js.
+				{
+					tag: 'script',
+					attrs: { defer: true, src: '/analytics.js' },
+				},
 			],
 			sidebar: [
 				{ label: 'Home', link: '/' },
