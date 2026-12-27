@@ -1330,6 +1330,11 @@ p {
 	cursor: pointer;
 }
 
+/* Until the script that makes it work has run. */
+#counting[hidden] {
+	display: none;
+}
+
 #counting-status {
 	display: block;
 	margin-top: 0.5rem;
