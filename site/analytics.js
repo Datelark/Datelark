@@ -2,7 +2,8 @@
  * Counts visits with Cloudflare Web Analytics, and visits and clicks on the links
  * that matter with PostHog (EU servers). No cookies, no recordings, no form contents.
  * The button on privacy.html turns both off in one browser.
- * Shared by the landing pages and the docs.
+ * Shared by the landing pages and the docs. Browsers keep this file for four hours:
+ * after a change, raise the ?v= number in every page and in docs-site/astro.config.mjs.
  */
 ( () => {
 	// The only thing ever stored, and only for people who turn counting off.

@@ -35,7 +35,7 @@ export default defineConfig( {
 				// Counts visits without cookies: the landing page's script, site/analytics.js.
 				{
 					tag: 'script',
-					attrs: { defer: true, src: '/analytics.js' },
+					attrs: { defer: true, src: '/analytics.js?v=2' },
 				},
 			],
 			sidebar: [
