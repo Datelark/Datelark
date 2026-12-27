@@ -1,5 +1,5 @@
 === Datelark ===
-Contributors: elevenmou
+Contributors: saidimou
 Donate link: https://datelark.net/donate
 Tags: events, calendar, event calendar, recurring events, ical
 Requires at least: 6.9

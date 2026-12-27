@@ -69,7 +69,7 @@ With TortoiseSVN: right-click in an empty folder, **SVN Checkout...**, paste the
 5. Commit:
 
    ```
-   svn commit -m "Release 1.0.0" --username elevenmou
+   svn commit -m "Release 1.0.0" --username saidimou
    ```
 
 The store picks up the new version within a few minutes. It reads `Stable tag` from `trunk/readme.txt` and serves `tags/<that version>/`.
