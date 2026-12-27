@@ -1,14 +1,61 @@
 /**
- * Counts visits, and clicks on the links that matter, with PostHog (EU servers).
- * Cookieless: nothing is stored in the browser, no recordings, no form contents,
- * and people who turned on "Do Not Track" or Global Privacy Control are not counted.
- * Shared by the landing pages and the docs. See privacy.html.
+ * Counts visits with Cloudflare Web Analytics, and visits and clicks on the links
+ * that matter with PostHog (EU servers). No cookies, no recordings, no form contents.
+ * The button on privacy.html turns both off in one browser.
+ * Shared by the landing pages and the docs.
  */
 ( () => {
-	// Local previews and forks don't count. PostHog's own "respect_dnt" setting
-	// has no effect in cookieless mode, so people who opted out are left out here.
+	// The only thing ever stored, and only for people who turn counting off.
+	const KEY = 'datelark-counting';
+	const isOff = () => {
+		try {
+			return window.localStorage.getItem( KEY ) === 'off';
+		} catch {
+			return false;
+		}
+	};
+
+	const button = document.getElementById( 'counting' );
+	if ( button ) {
+		const status = document.getElementById( 'counting-status' );
+		const label = () => {
+			button.textContent = isOff()
+				? 'Count my visits again'
+				: "Don't count my visits";
+		};
+		button.addEventListener( 'click', () => {
+			try {
+				if ( isOff() ) {
+					window.localStorage.removeItem( KEY );
+				} else {
+					window.localStorage.setItem( KEY, 'off' );
+				}
+				status.textContent = isOff()
+					? 'Done. Visits from this browser are no longer counted.'
+					: 'Visits from this browser are counted again.';
+			} catch {
+				status.textContent =
+					'Your browser does not let this website remember your choice.';
+			}
+			label();
+		} );
+		label();
+		button.hidden = false;
+	}
+
+	// Local previews and forks don't count.
+	if ( window.location.hostname !== 'datelark.net' || isOff() ) {
+		return;
+	}
+
+	const beacon = document.createElement( 'script' );
+	beacon.defer = true;
+	beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+	beacon.dataset.cfBeacon = '{"token": "24295453ea8a48cabe668f20ac566788"}';
+	document.head.append( beacon );
+
+	// PostHog's own "respect_dnt" setting has no effect in cookieless mode.
 	if (
-		window.location.hostname !== 'datelark.net' ||
 		window.navigator.doNotTrack === '1' ||
 		window.navigator.globalPrivacyControl
 	) {
@@ -32,6 +79,10 @@
 			defaults: '2026-08-30',
 			cookieless_mode: 'always',
 			person_profiles: 'never',
+			// Once per page: not again after a reload, or a jump to a #section.
+			capture_pageview:
+				window.performance.getEntriesByType( 'navigation' )[ 0 ]?.type !==
+				'reload',
 			autocapture: false,
 			rageclick: false,
 			capture_dead_clicks: false,
@@ -55,6 +106,7 @@
 		[ 'donate_clicked', /^https:\/\/datelark\.net\/donate/ ],
 		[ 'github_clicked', /^https:\/\/github\.com\/Datelark\// ],
 	];
+	const counted = new Set();
 	const count = ( event ) => {
 		const link = event.target.closest?.( 'a[href]' );
 		// "auxclick" is also the right button; only the middle one opens a link.
@@ -62,7 +114,9 @@
 			return;
 		}
 		const match = links.find( ( [ , address ] ) => address.test( link.href ) );
-		if ( match ) {
+		// A second click on the same kind of link is the same decision.
+		if ( match && ! isOff() && ! counted.has( match[ 0 ] ) ) {
+			counted.add( match[ 0 ] );
 			start();
 			// The page may be about to close, so send now in a way that survives it.
 			window.posthog.capture(

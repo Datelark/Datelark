@@ -32,17 +32,7 @@ export default defineConfig( {
 			},
 			lastUpdated: false,
 			head: [
-				// Cloudflare Web Analytics, as on the landing page: cookie-free visit counts.
-				{
-					tag: 'script',
-					attrs: {
-						defer: true,
-						src: 'https://static.cloudflareinsights.com/beacon.min.js',
-						'data-cf-beacon':
-							'{"token": "24295453ea8a48cabe668f20ac566788"}',
-					},
-				},
-				// PostHog without cookies: the landing page's script, site/analytics.js.
+				// Counts visits without cookies: the landing page's script, site/analytics.js.
 				{
 					tag: 'script',
 					attrs: { defer: true, src: '/analytics.js' },

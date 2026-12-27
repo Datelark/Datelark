@@ -9,9 +9,7 @@
 	<link rel="icon" type="image/png" href="assets/favicon.png">
 	<meta name="theme-color" content="#ff6c1c">
 	<link rel="stylesheet" href="style.css">
-	<!-- Cloudflare Web Analytics: cookie-free visit counts, no personal data. -->
-	<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "24295453ea8a48cabe668f20ac566788"}'></script>
-	<!-- PostHog without cookies: visits, and clicks on the main links. -->
+	<!-- Counts visits without cookies (Cloudflare Web Analytics and PostHog). -->
 	<script defer src="analytics.js"></script>
 </head>
 <body>
@@ -61,8 +59,10 @@
 			<p>This website sets no cookies. It uses two services to count visits, and neither gives us data about you as a person.</p>
 			<ul>
 				<li><strong><a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a></strong> records the page, the site you came from, your country, browser type and page load speed. It gives us only totals. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</li>
-				<li><strong><a href="https://posthog.com/docs/privacy/cookieless-tracking">PostHog</a></strong> shows us which sites and links bring people here, and how many of them click the main links, such as the download, the demo or the Pro checkout. It records the page, the site you came from, campaign tags in the address, your browser, device type, language, time zone and screen size, how far you scroll, and those clicks. It stores nothing in your browser and records neither your screen nor what you type. To tell visits apart, PostHog's servers turn your IP address and browser details into a code that can't be linked to you the next day; your IP address is not kept with the visit. The data is stored in the European Union for up to one year. If your browser sends "Do Not Track" or "Global Privacy Control", PostHog doesn't count you. We rely on our legitimate interest in knowing which pages are useful. See the <a href="https://posthog.com/privacy">PostHog privacy policy</a>.</li>
+				<li><strong><a href="https://posthog.com/docs/privacy/cookieless-tracking">PostHog</a></strong> shows us which sites and links bring people here, and how many of them click the main links, such as the download, the demo or the Pro checkout. It records the page, the site you came from, campaign tags in the address, your browser, device type, language, time zone and screen size, how far you scroll, and those clicks. It stores nothing in your browser, and records neither your screen nor what you type. To tell visits apart, PostHog's servers turn your IP address and browser details into a code that can't be linked to you the next day; your IP address is not kept with the visit. The data is stored in the European Union for up to one year. If your browser sends "Do Not Track" or "Global Privacy Control", PostHog doesn't count you. We rely on our legitimate interest in knowing which pages are useful. See the <a href="https://posthog.com/privacy">PostHog privacy policy</a>.</li>
 			</ul>
+			<p>You can turn off both. Your choice is kept in your browser, and it applies to that browser only.</p>
+			<p><button type="button" class="button" id="counting" hidden>Don't count my visits</button> <span id="counting-status" role="status"></span></p>
 			<p>The site is hosted on GitHub Pages, so GitHub receives your IP address and browser details when you visit, to deliver the page and keep the service secure. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>. The links to GitHub, Ko-fi, WordPress Playground and the Freemius checkout take you to those services, under their own privacy policies.</p>
 
 			<h2>The free Datelark plugin</h2>

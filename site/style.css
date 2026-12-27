@@ -1321,3 +1321,16 @@ p {
 	padding: 0.9rem 0;
 	border-top: 2px solid var(--navy);
 }
+
+/* The button that turns counting off, in the privacy policy. */
+#counting {
+	border: 0;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+#counting-status {
+	display: block;
+	margin-top: 0.5rem;
+}
