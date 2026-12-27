@@ -11,6 +11,8 @@
 	<link rel="stylesheet" href="style.css">
 	<!-- Cloudflare Web Analytics: cookie-free visit counts, no personal data. -->
 	<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "24295453ea8a48cabe668f20ac566788"}'></script>
+	<!-- PostHog without cookies: visits, and clicks on the main links. -->
+	<script defer src="analytics.js"></script>
 </head>
 <body>
 	<a class="skip-link" href="#main">Skip to content</a>
@@ -49,14 +51,19 @@
 	<main id="main" class="section">
 		<article class="wrap legal">
 			<h1>Privacy policy</h1>
-			<p class="updated">Last updated: 26 December 2026</p>
+			<p class="updated">Last updated: 27 December 2026</p>
 			<p>This page explains what personal data this website, the Datelark plugins and a Datelark Pro purchase involve, who handles it, and what you can do about it. The short version: we collect as little as we can, and we never sell it.</p>
 
 			<h2>Who is responsible</h2>
 			<p>Datelark is run by Moussa Saidi, who is responsible for the personal data described here. "We" on this page means Datelark. Contact: <a href="mailto:contact@datelark.net">contact@datelark.net</a>.</p>
 
 			<h2>This website</h2>
-			<p>This website sets no cookies. To count visits, it uses <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>, which records the page, the site you came from, your country, browser type and page load speed. It uses no cookies, does not fingerprint you, and gives us only totals, never data about you as a person. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>. The site is hosted on GitHub Pages, so GitHub receives your IP address and browser details when you visit, to deliver the page and keep the service secure. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>. The links to GitHub, Ko-fi, WordPress Playground and the Freemius checkout take you to those services, under their own privacy policies.</p>
+			<p>This website sets no cookies. It uses two services to count visits, and neither gives us data about you as a person.</p>
+			<ul>
+				<li><strong><a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a></strong> records the page, the site you came from, your country, browser type and page load speed. It gives us only totals. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</li>
+				<li><strong><a href="https://posthog.com/docs/privacy/cookieless-tracking">PostHog</a></strong> shows us which sites and links bring people here, and how many of them click the main links, such as the download, the demo or the Pro checkout. It records the page, the site you came from, campaign tags in the address, your browser, device type, language, time zone and screen size, how far you scroll, and those clicks. It stores nothing in your browser and records neither your screen nor what you type. To tell visits apart, PostHog's servers turn your IP address and browser details into a code that can't be linked to you the next day; your IP address is not kept with the visit. The data is stored in the European Union for up to one year. If your browser sends "Do Not Track" or "Global Privacy Control", PostHog doesn't count you. We rely on our legitimate interest in knowing which pages are useful. See the <a href="https://posthog.com/privacy">PostHog privacy policy</a>.</li>
+			</ul>
+			<p>The site is hosted on GitHub Pages, so GitHub receives your IP address and browser details when you visit, to deliver the page and keep the service secure. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>. The links to GitHub, Ko-fi, WordPress Playground and the Freemius checkout take you to those services, under their own privacy policies.</p>
 
 			<h2>The free Datelark plugin</h2>
 			<p>Datelark runs on your own WordPress site and sends nothing to us or anyone else. The events, venues and organizers you add stay in your site's database. Calendar links ("Add to Google Calendar", .ics files) are only opened when a visitor clicks them.</p>
@@ -93,7 +100,7 @@
 			<p class="footer-links"><a href="use-cases.html">Use cases</a> &middot; <a href="the-events-calendar-alternative.html">Free alternatives to The Events Calendar</a> &middot; <a href="events-calendar-pro-renewal.html">Events Calendar Pro renewal: your options</a> &middot; <a href="free-recurring-events-wordpress.html">Free recurring events in WordPress</a> &middot; <a href="move-from-the-events-calendar.html">How to move from The Events Calendar</a> &middot; <a href="free-calendar-move.html">Get your calendar moved for free</a></p>
 			<p class="footer-links"><a href="docs/">Documentation</a> &middot; <a href="terms.html">Terms of sale</a> &middot; <a href="privacy.html">Privacy policy</a> &middot; <a href="https://customers.freemius.com/store/24028">Manage your Pro license</a></p>
 			<p>Datelark is made by the Datelark team and licensed GPL-2.0-or-later. The Datelark name and logo are not covered by the code license.</p>
-			<p>Datelark is not affiliated with The Events Calendar or its makers. This page sets no cookies and counts visits anonymously with Cloudflare Web Analytics.</p>
+			<p>Datelark is not affiliated with The Events Calendar or its makers. This page sets no cookies and counts visits and clicks on its main links without identifying you. <a href="privacy.html">How we count</a>.</p>
 		</div>
 	</footer>
 </body>
