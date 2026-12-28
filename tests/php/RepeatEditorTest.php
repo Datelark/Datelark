@@ -332,6 +332,36 @@ class RepeatEditorTest extends TestCase {
 		$this->assertNull( Series::rest_value( array( 'id' => $id ), 'datelark_series', $request ) );
 	}
 
+	public function test_series_field_hides_a_series_the_user_cannot_read(): void {
+		$owner = self::factory()->user->create( array( 'role' => 'editor' ) );
+		wp_set_current_user( $owner );
+		$id   = $this->series();
+		$edit = Series::detach( $id, '2027-01-12' );
+		wp_update_post(
+			array(
+				'ID'          => $id,
+				'post_status' => 'private',
+				'post_author' => $owner,
+			)
+		);
+		$author = self::factory()->user->create( array( 'role' => 'author' ) );
+		wp_update_post(
+			array(
+				'ID'          => $edit,
+				'post_author' => $author,
+				'post_status' => 'draft',
+			)
+		);
+
+		wp_set_current_user( $author );
+		$this->assertTrue( current_user_can( 'edit_post', $edit ) );
+		$this->assertFalse( current_user_can( 'read_post', $id ) );
+		$request = new \WP_REST_Request( 'GET', "/wp/v2/datelark_event/{$edit}" );
+		$request->set_param( 'context', 'edit' );
+		$field = Series::rest_value( array( 'id' => $edit ), 'datelark_series', $request );
+		$this->assertNull( $field['series'], 'A private series of another user stays hidden.' );
+	}
+
 	public function test_rest_field_links_series_and_edits(): void {
 		$id   = $this->series();
 		$edit = Series::detach( $id, '2027-01-12' );
