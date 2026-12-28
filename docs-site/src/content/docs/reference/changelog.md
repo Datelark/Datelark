@@ -7,6 +7,10 @@ sidebar:
 
 ## Datelark (free)
 
+### 1.12.2
+
+- **Fixed:** the editor no longer shows the title and status of a repeating event, or of its separately edited dates, to a user who may edit one but not read the other. Visitors never saw these.
+
 ### 1.12.1
 
 - **Changed:** the website and this guide moved to [datelark.net](https://datelark.net/), and the code to [github.com/Datelark/Datelark](https://github.com/Datelark/Datelark). The old addresses still work.
