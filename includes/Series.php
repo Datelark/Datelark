@@ -459,12 +459,18 @@ final class Series {
 			);
 		};
 
+		// Only events this user may read are described: editing one date does
+		// not by itself grant access to its series, or a series to every edit.
+		$readable = static fn( int $post_id ): bool => $post_id > 0 && get_post( $post_id ) && current_user_can( 'read_post', $post_id );
+
 		return array(
-			'series' => $series_id && get_post( $series_id ) ? $describe( $series_id ) : null,
+			'series' => $readable( $series_id ) ? $describe( $series_id ) : null,
 			'date'   => $series_id ? (string) get_post_meta( $id, self::SERIES_DATE_META, true ) : '',
-			'edits'  => $series_id ? array() : array_map(
-				static fn( $edit ) => $describe( $edit['id'] ) + array( 'fits' => $edit['fits'] ),
-				self::edits_in_range( $id )
+			'edits'  => $series_id ? array() : array_values(
+				array_map(
+					static fn( $edit ) => $describe( $edit['id'] ) + array( 'fits' => $edit['fits'] ),
+					array_filter( self::edits_in_range( $id ), static fn( $edit ) => $readable( (int) $edit['id'] ) )
+				)
 			),
 			'split'  => $series_id ? null : Continuation::describe( $id ),
 		);
