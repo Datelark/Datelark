@@ -3,6 +3,10 @@ Datelark changelog
 
 Every version, newest first. readme.txt holds the current version only.
 
+= 1.12.2 =
+* Fixed: the editor no longer shows the title and status of a repeating event, or of its separately edited dates, to a user who may edit one but not read the other. Visitors never saw these.
+* Changed: the plugin header no longer has an Author URI, which was the same address as the Plugin URI.
+
 = 1.12.1 =
 * Changed: Datelark's website and user guide moved to datelark.net, and its code to github.com/Datelark/Datelark. The links in the plugin lead there. The old addresses still work.
 
