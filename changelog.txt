@@ -3,6 +3,10 @@ Datelark changelog
 
 Every version, newest first. readme.txt holds the current version only.
 
+= 1.12.3 =
+* Fixed: the event editor shows the times and days you typed, whatever time zone your computer is in. Before, it could show them hours off, or a day off. Saved events and your calendar were always right.
+* Fixed: on the page of one date of a repeating event, "Next dates" starts after that date. Before, it started from today.
+
 = 1.12.2 =
 * Fixed: the editor no longer shows the title and status of a repeating event, or of its separately edited dates, to a user who may edit one but not read the other. Visitors never saw these.
 * Changed: the plugin header no longer has an Author URI, which was the same address as the Plugin URI.
