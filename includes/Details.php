@@ -531,7 +531,8 @@ final class Details {
 	}
 
 	/**
-	 * Links to the coming dates of a series, without the one being shown.
+	 * Links to the coming dates of a series after the one being shown. On the
+	 * page of a past date they start from today, so no date in the list is over.
 	 *
 	 * @param int         $event_id Event post ID.
 	 * @param object|null $shown    Occurrence on the page.
@@ -539,10 +540,11 @@ final class Details {
 	private static function next_dates_html( int $event_id, ?object $shown ): string {
 		global $wpdb;
 		// The date shown, with the other times of its day: those are listed above.
-		$day  = $shown ? substr( $shown->start_local, 0, 10 ) : '';
-		$skip = '' !== $day ? Occurrences::shared_days( $event_id )[ $day ] ?? array( $shown->start_local ) : array();
+		$day   = $shown ? substr( $shown->start_local, 0, 10 ) : '';
+		$skip  = '' !== $day ? Occurrences::shared_days( $event_id )[ $day ] ?? array( $shown->start_local ) : array();
+		$after = $shown ? $shown->start_utc : '0000-00-00 00:00:00';
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one indexed query per event page; the table name is ours.
-		$starts = $wpdb->get_col( $wpdb->prepare( 'SELECT start_local FROM %i WHERE event_id = %d AND end_utc >= %s ORDER BY start_utc ASC LIMIT %d', Installer::occurrences_table(), $event_id, Clock::now()->format( Meta::DATETIME_FORMAT ), self::NEXT_DATES + count( $skip ) ) );
+		$starts = $wpdb->get_col( $wpdb->prepare( 'SELECT start_local FROM %i WHERE event_id = %d AND end_utc >= %s AND start_utc > %s ORDER BY start_utc ASC LIMIT %d', Installer::occurrences_table(), $event_id, Clock::now()->format( Meta::DATETIME_FORMAT ), $after, self::NEXT_DATES + count( $skip ) ) );
 		$starts = array_slice( array_diff( $starts, $skip ), 0, self::NEXT_DATES );
 		return self::date_links( $event_id, $starts, static fn( string $start ): string => Permalinks::date_label( $event_id, $start ) );
 	}

@@ -218,6 +218,24 @@ class TemplatesTest extends TestCase {
 		$this->assertStringNotContainsString( '>Repeats', Details::html( $id, true ) );
 	}
 
+	public function test_next_dates_start_after_the_date_on_the_page(): void {
+		$id   = $this->event( 'Yoga', '2027-02-16 19:00:00', 'FREQ=WEEKLY;BYDAY=TU;COUNT=6' );
+		$next = function ( string $day ) use ( $id ): array {
+			$this->go_to( Permalinks::occurrence_url( $id, $day . ' 19:00:00' ) );
+			$html = Details::html( $id );
+			if ( ! preg_match( '~<dt>Next dates</dt><dd>(.*?)</dd>~s', $html, $row ) ) {
+				return array();
+			}
+			preg_match_all( '~/events/yoga/([\d-]+)/~', $row[1], $days );
+			return $days[1];
+		};
+		// Today is 1 March 2027.
+		$this->assertSame( array( '2027-03-09', '2027-03-16', '2027-03-23' ), $next( '2027-03-02' ) );
+		$this->assertSame( array( '2027-03-23' ), $next( '2027-03-16' ), 'Earlier dates are left out.' );
+		$this->assertSame( array(), $next( '2027-03-23' ), 'Nothing comes after the last date.' );
+		$this->assertSame( array( '2027-03-02', '2027-03-09', '2027-03-16', '2027-03-23' ), $next( '2027-02-16' ), 'A past date leads to the dates still to come.' );
+	}
+
 	public function test_details_stay_behind_an_event_password(): void {
 		$id = $this->event( 'Secret stream', '2027-03-02 19:00:00', '' );
 		wp_update_post(
