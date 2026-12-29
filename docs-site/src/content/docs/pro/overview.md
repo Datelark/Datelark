@@ -27,7 +27,7 @@ Pro's features **keep working** if your license expires or you never activate on
 
 ## Plans and price
 
-Licenses are for 1 site, 5 sites or unlimited sites, paid yearly or monthly. See the current prices on the [Datelark site](https://datelark.net/#pro) or in **Datelark > Get Pro** in your dashboard. Every purchase has a **14-day refund**. See the [terms](https://datelark.net/terms.html).
+Licenses are for 1 site, 5 sites or unlimited sites, paid yearly or monthly. See the current prices on the [Datelark site](https://datelark.net/#pro) or in **Datelark > Get Pro** in your dashboard. If Pro doesn't work for you and we can't fix the problem, you can ask for a **full refund within 14 days** of your purchase. See the [terms](https://datelark.net/terms.html).
 
 ## Is Pro right for me?
 

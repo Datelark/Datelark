@@ -1000,6 +1000,7 @@ p {
 }
 
 .buy .small {
+	max-width: 24rem;
 	margin: 0;
 }
 

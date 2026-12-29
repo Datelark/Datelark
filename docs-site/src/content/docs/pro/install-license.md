@@ -49,7 +49,7 @@ In the [Freemius customer portal](https://customers.freemius.com/store/24028) yo
 
 ## Refunds
 
-You have 14 days after purchase to ask for a full refund. See the [terms](https://datelark.net/terms.html).
+If Pro doesn't work for you and we can't fix the problem, you can ask for a full refund within 14 days of your purchase. Write to [billing@datelark.net](mailto:billing@datelark.net) with your order email and what went wrong. See the [terms](https://datelark.net/terms.html).
 
 ## Support
 
