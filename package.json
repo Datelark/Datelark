@@ -1,6 +1,6 @@
 {
 	"name": "datelark",
-	"version": "1.12.2",
+	"version": "1.12.3",
 	"private": true,
 	"description": "A light, block-editor-first events calendar for WordPress.",
 	"author": "Datelark",
