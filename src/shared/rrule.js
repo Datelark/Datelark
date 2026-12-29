@@ -11,7 +11,12 @@
  * here uses plain calendar numbers through Date.UTC and never shifts time zones.
  */
 import { __, _n, _x, sprintf } from '@wordpress/i18n';
-import { dateI18n, getSettings } from '@wordpress/date';
+import { getSettings } from '@wordpress/date';
+
+/**
+ * Internal dependencies
+ */
+import { formatLocal } from './dates';
 
 export const FREQUENCIES = [ 'DAILY', 'WEEKLY', 'MONTHLY', 'YEARLY' ];
 export const MAX_INTERVAL = 99;
@@ -672,10 +677,9 @@ function withEnd( base, parts, settings ) {
 	}
 	if ( parts.UNTIL ) {
 		const m = /^(\d{4})(\d{2})(\d{2})/.exec( parts.UNTIL );
-		const date = dateI18n(
-			settings.formats.date,
-			`${ m[ 1 ] }-${ m[ 2 ] }-${ m[ 3 ] }T00:00:00`,
-			'UTC'
+		const date = formatLocal(
+			`${ m[ 1 ] }-${ m[ 2 ] }-${ m[ 3 ] } 00:00:00`,
+			settings.formats.date
 		);
 		return sprintf(
 			/* translators: 1: how the event repeats, such as "Every Tuesday", 2: last date. */

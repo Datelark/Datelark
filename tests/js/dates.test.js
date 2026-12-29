@@ -8,6 +8,14 @@ import { describe, expect, it } from 'vitest';
  */
 import { formatLocal, ymd } from '../../src/shared/dates';
 
+describe( 'the time zone of this run', () => {
+	it( 'is the one the test project asks for', () => {
+		expect( Intl.DateTimeFormat().resolvedOptions().timeZone ).toBe(
+			process.env.TZ
+		);
+	} );
+} );
+
 describe( 'formatLocal', () => {
 	it( 'keeps the stored wall time, whatever the time zone', () => {
 		expect( formatLocal( '2027-03-10 19:00:00', 'Y-m-d H:i' ) ).toBe(
@@ -19,6 +27,15 @@ describe( 'formatLocal', () => {
 		// 28 March 2027: clocks change in Europe at 01:00 UTC.
 		expect( formatLocal( '2027-03-28 01:30:00', 'H:i' ) ).toBe( '01:30' );
 		expect( formatLocal( '2027-03-28 02:30:00', 'H:i' ) ).toBe( '02:30' );
+	} );
+
+	it( 'keeps the day of a date without a time', () => {
+		expect( formatLocal( '2027-01-01 00:00:00', 'l Y-m-d' ) ).toBe(
+			'Friday 2027-01-01'
+		);
+		expect( formatLocal( '2027-12-31 23:59:59', 'l Y-m-d' ) ).toBe(
+			'Friday 2027-12-31'
+		);
 	} );
 
 	it( 'uses the site time format when no format is given', () => {

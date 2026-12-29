@@ -4,6 +4,9 @@ import { dateI18n, getSettings } from '@wordpress/date';
  * Formats a stored local wall time ("Y-m-d H:i:s") without shifting it
  * to another time zone, matching Blocks::format_local() in PHP.
  *
+ * The "Z" matters: without it the text is read in the browser's own time zone
+ * and then moved to UTC, so it is wrong in every browser that is not on UTC.
+ *
  * @param {string} local  Local wall time.
  * @param {string} format PHP-style date format; defaults to the site time format.
  * @return {string} Formatted date.
@@ -11,7 +14,7 @@ import { dateI18n, getSettings } from '@wordpress/date';
 export function formatLocal( local, format ) {
 	return dateI18n(
 		format || getSettings().formats.time,
-		local.replace( ' ', 'T' ),
+		`${ local.replace( ' ', 'T' ) }Z`,
 		'UTC'
 	);
 }

@@ -98,6 +98,10 @@ async function occurrencesOf( requestUtils, eventId ) {
 	return rows.filter( ( row ) => row.event_id === eventId );
 }
 
+// A browser that is never on UTC, as the site is: the panel must show the
+// stored times and days as they are, not moved to or from the browser's zone.
+test.use( { timezoneId: 'Europe/Paris' } );
+
 test.describe( 'Repeat editor', () => {
 	const ids = [];
 	let seriesId = 0;
