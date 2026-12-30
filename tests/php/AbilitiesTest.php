@@ -117,13 +117,38 @@ class AbilitiesTest extends TestCase {
 		}
 	}
 
-	public function test_undoing_a_file_needs_the_right_to_delete_events_of_others(): void {
+	public function test_undoing_any_import_needs_the_right_to_delete_events_of_others(): void {
 		$user = self::factory()->user->create_and_get( array( 'role' => 'author' ) );
 		$user->add_cap( 'import' );
 		wp_set_current_user( $user->ID );
 		$ability = wp_get_ability( 'datelark/undo-import' );
-		$this->assertTrue( $ability->check_permissions( array() ) );
+		// An import from The Events Calendar deletes copies too, not only one from a file.
+		$this->assertWPError( $ability->check_permissions( array() ) );
 		$this->assertWPError( $ability->check_permissions( array( 'import_id' => 'file-1' ) ) );
+		$this->assertTrue( wp_get_ability( 'datelark/import-old-calendar' )->check_permissions( array() ) );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$this->assertTrue( $ability->check_permissions( array() ) );
+		$this->assertTrue( $ability->check_permissions( array( 'import_id' => 'file-1' ) ) );
+	}
+
+	public function test_the_undo_routes_need_the_right_to_delete_events_of_others(): void {
+		$user = self::factory()->user->create_and_get( array( 'role' => 'author' ) );
+		$user->add_cap( 'import' );
+		wp_set_current_user( $user->ID );
+		$state = array( 'status' => 'done' );
+		update_option( Importer::STATE_OPTION, $state );
+
+		$response = rest_do_request( new \WP_REST_Request( 'POST', '/datelark/v1/import/tec/undo' ) );
+		$this->assertSame( 403, $response->get_status() );
+		$this->assertSame( $state, get_option( Importer::STATE_OPTION ) );
+
+		$request = new \WP_REST_Request( 'POST', '/datelark/v1/import/file/undo' );
+		$request->set_param( 'run', 'file-1' );
+		$this->assertSame( 403, rest_do_request( $request )->get_status() );
+
+		// Importing itself stays open to the import right.
+		$this->assertSame( 200, rest_do_request( new \WP_REST_Request( 'GET', '/datelark/v1/import/tec' ) )->get_status() );
 	}
 
 	public function test_unknown_input_is_refused(): void {

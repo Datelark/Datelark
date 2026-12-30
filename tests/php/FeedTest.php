@@ -211,7 +211,16 @@ class FeedTest extends TestCase {
 		$this->assertStringContainsString( 'outlook.live.com/calendar/0/addfromweb', $html );
 		$this->assertStringContainsString( 'outlook.office.com/calendar/0/addfromweb', $html );
 		$this->assertStringContainsString( 'Outlook (Microsoft 365)', $html );
-		$this->assertStringContainsString( 'value="' . esc_attr( Feed::url() ) . '" readonly', $html );
+		$this->assertMatchesRegularExpression(
+			'#' . self::tag_pattern(
+				'input',
+				array(
+					'value'    => preg_quote( esc_attr( Feed::url() ), '#' ),
+					'readonly' => true,
+				)
+			) . '#',
+			$html
+		);
 		$this->assertStringNotContainsString( 'cdn', $html, 'No outside scripts.' );
 
 		$html = do_blocks( '<!-- wp:datelark/month-calendar {"calendarId":"sub"} /-->' );

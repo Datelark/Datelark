@@ -19,6 +19,7 @@ use Datelark\Clock;
 use Datelark\DateField;
 use Datelark\DayView;
 use Datelark\Featured;
+use Datelark\Html;
 use Datelark\Meta;
 use Datelark\Month;
 use Datelark\MonthView;
@@ -578,26 +579,23 @@ $datelark_date_form   = $datelark_goto ? DateField::form( $datelark_goto['base']
 	data-wp-class--is-view-summary="<?php echo esc_attr( $datelark_path . 'isSummary' ); ?>"
 >
 	<?php
-	// The parts are escaped where they are made. In the open layout, the search
-	// and the views share a bar above the title; their order on the page is the
-	// order on the screen.
-	// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
+	// In the open layout, the search and the views share a bar above the
+	// title; their order on the page is the order on the screen.
 	if ( $datelark_open ) :
 		if ( '' !== $datelark_search_form . $datelark_views_nav ) :
 			?>
-	<div class="datelark-month__bar"><?php echo $datelark_search_form . $datelark_views_nav; ?></div>
+	<div class="datelark-month__bar"><?php echo wp_kses( $datelark_search_form . $datelark_views_nav, Html::allowed() ); ?></div>
 		<?php endif; ?>
 	<div class="datelark-month__header">
-		<?php echo $datelark_prev_link . $datelark_next_link . $datelark_today_link . $datelark_heading . $datelark_date_form; ?>
+		<?php echo wp_kses( $datelark_prev_link . $datelark_next_link . $datelark_today_link . $datelark_heading . $datelark_date_form, Html::allowed() ); ?>
 	</div>
 	<?php else : ?>
 	<div class="datelark-month__header">
-		<?php echo $datelark_prev_link . $datelark_heading . $datelark_next_link . $datelark_views_nav; ?>
+		<?php echo wp_kses( $datelark_prev_link . $datelark_heading . $datelark_next_link . $datelark_views_nav, Html::allowed() ); ?>
 	</div>
 		<?php
-		echo '' !== $datelark_date_form ? '<div class="datelark-month__tools">' . $datelark_search_form . $datelark_date_form . '</div>' : $datelark_search_form;
+		echo wp_kses( '' !== $datelark_date_form ? '<div class="datelark-month__tools">' . $datelark_search_form . $datelark_date_form . '</div>' : $datelark_search_form, Html::allowed() );
 	endif;
-	// phpcs:enable
 	?>
 	<p class="datelark-sr" role="status" data-wp-text="context.announcement"></p>
 	<?php // WordPress 6.9 swaps a region only when it has data-wp-interactive itself. ?>
@@ -607,12 +605,12 @@ $datelark_date_form   = $datelark_goto ? DateField::form( $datelark_goto['base']
 		data-wp-router-region="<?php echo esc_attr( 'datelark/month-' . $datelark_key ); ?>"
 		data-wp-bind--aria-busy="context.loading"
 	>
-		<?php echo $datelark_inner; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built and escaped in MonthView. ?>
+		<?php echo wp_kses( $datelark_inner, Html::allowed() ); ?>
 	</div>
 	<?php
 	// Outside the router region: the feed is the same for every month.
 	if ( $attributes['showSubscribe'] ?? true ) {
-		echo Subscribe::html( $datelark_cats ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Subscribe::html().
+		echo wp_kses( Subscribe::html( $datelark_cats ), Html::allowed() );
 	}
 	?>
 </div>

@@ -92,7 +92,7 @@ final class ImportRest {
 				'callback'            => static function ( \WP_REST_Request $request ) {
 					return rest_ensure_response( Importer::undo( (bool) $request->get_param( 'also_edited' ) ) );
 				},
-				'permission_callback' => $permission,
+				'permission_callback' => array( self::class, 'can_undo' ),
 				'args'                => array(
 					'also_edited' => array(
 						'type'    => 'boolean',
@@ -150,6 +150,44 @@ final class ImportRest {
 				'callback'            => static fn() => rest_ensure_response( Importer::report() ),
 				'permission_callback' => $permission,
 			)
+		);
+	}
+
+	/**
+	 * Whether the current user may undo imports. Undo permanently deletes
+	 * copied events, venues, organizers and terms, which may be someone
+	 * else's or edited since, so the import right alone is not enough.
+	 *
+	 * @return true|\WP_Error
+	 */
+	public static function can_undo() {
+		$allowed = self::can_import();
+		if ( true !== $allowed ) {
+			return $allowed;
+		}
+		foreach ( array( PostTypes::EVENT, PostTypes::VENUE, PostTypes::ORGANIZER ) as $post_type ) {
+			$type = get_post_type_object( $post_type );
+			if ( ! $type || ! current_user_can( $type->cap->delete_others_posts ) || ! current_user_can( $type->cap->delete_published_posts ) || ! current_user_can( $type->cap->delete_private_posts ) ) {
+				return self::undo_refused();
+			}
+		}
+		foreach ( array( PostTypes::CATEGORY, PostTypes::EVENT_SERIES, 'post_tag' ) as $taxonomy ) {
+			$tax = get_taxonomy( $taxonomy );
+			if ( $tax && ! current_user_can( $tax->cap->delete_terms ) ) {
+				return self::undo_refused();
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * The error for a user who may import but not undo.
+	 */
+	private static function undo_refused(): \WP_Error {
+		return new \WP_Error(
+			'datelark_undo_forbidden',
+			__( 'You may not delete the events of others, so you cannot undo an import.', 'datelark' ),
+			array( 'status' => rest_authorization_required_code() )
 		);
 	}
 

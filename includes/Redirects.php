@@ -71,7 +71,7 @@ final class Redirects {
 		}
 		$path   = (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '', PHP_URL_PATH );
 		$status = 301;
-		$url    = self::asks_for_old_feed() ? self::feed_target( $path, wp_unslash( $_GET ), $status ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only; values are sanitized where they are used.
+		$url    = self::asks_for_old_feed() ? self::feed_target( $path, map_deep( wp_unslash( $_GET ), 'sanitize_text_field' ), $status ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only redirect.
 		if ( '' === $url && is_404() ) {
 			$status = 301;
 			$url    = self::target( $path, $status );
@@ -88,7 +88,7 @@ final class Redirects {
 	 */
 	private static function asks_for_old_feed(): bool {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only.
-		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_key( $_SERVER['REQUEST_METHOD'] ) : 'get';
+		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : 'get';
 		return ( ! empty( $_GET['ical'] ) || ! empty( $_GET['outlook-ical'] ) )
 			&& in_array( $method, array( 'get', 'head' ), true )
 			&& ! isset( $_GET[ Calendar::QUERY_VAR ] )

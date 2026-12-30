@@ -91,9 +91,9 @@ final class ImportScreen {
 	private static function tab(): string {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- only picks which tab to show.
 		if ( isset( $_GET['import'] ) ) {
-			return self::FILE_SLUG === $_GET['import'] ? 'file' : 'tec';
+			return self::FILE_SLUG === sanitize_key( wp_unslash( $_GET['import'] ) ) ? 'file' : 'tec';
 		}
-		$tab = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : '';
+		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
 		// phpcs:enable
 		if ( in_array( $tab, array( 'file', 'tec' ), true ) ) {
 			return $tab;
@@ -178,7 +178,7 @@ final class ImportScreen {
 			$settings['maxRows']  = CsvReader::MAX_ROWS;
 			$settings['timezone'] = str_replace( '_', ' ', '+00:00' === wp_timezone_string() ? 'UTC' : wp_timezone_string() );
 		}
-		wp_add_inline_script( $handle, 'window.datelarkImporter = ' . wp_json_encode( $settings, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES ) . ';', 'before' );
+		wp_add_inline_script( $handle, 'window.datelarkImporter = ' . wp_json_encode( $settings ) . ';', 'before' );
 		wp_enqueue_style( 'wp-components' );
 	}
 

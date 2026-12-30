@@ -18,6 +18,7 @@
 use Datelark\Bindings;
 use Datelark\ContactPage;
 use Datelark\Details;
+use Datelark\Html;
 use Datelark\PostTypes;
 
 defined( 'ABSPATH' ) || exit;
@@ -62,5 +63,5 @@ if ( '' === $datelark_html ) {
 $datelark_wrapper = get_block_wrapper_attributes( array( 'class' => 'datelark-details' . ( $datelark_compact ? ' is-compact' : '' ) ) );
 ?>
 <div <?php echo $datelark_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-	<?php echo $datelark_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped piece by piece in Details. ?>
+	<?php echo wp_kses( $datelark_html, Html::allowed() ); ?>
 </div>

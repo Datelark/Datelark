@@ -336,9 +336,9 @@ class SearchTest extends TestCase {
 		$html = $this->calendar();
 		$this->assertStringContainsString( 'no events match “jazz”.', $html );
 		$this->assertMatchesRegularExpression( '~Next match: ' . ( 'day' === $view ? '[^<]*12' : 'April 2027' ) . '~', $html );
-		$this->assertMatchesRegularExpression( '~<a href="[^"]*' . Search::ARG . '=jazz[^"]*"[^>]*>Next match~', $html, 'The search goes along.' );
+		$this->assertMatchesRegularExpression( '~' . self::tag_pattern( 'a', array( 'href' => '[^"]*' . Search::ARG . '=jazz[^"]*' ) ) . 'Next match~', $html, 'The search goes along.' );
 		$this->assertStringNotContainsString( 'No events in', $html );
-		$this->assertMatchesRegularExpression( '~<a href="[^"]*"[^>]*(?<!hidden)>Clear search</a>~', $html );
+		$this->assertMatchesRegularExpression( '~<a(?![^>]*\shidden[\s>])(?=[^>]*\shref="[^"]*")[^>]*>Clear search</a>~', $html );
 
 		$this->visit( array( Search::ARG => 'nothing like it' ) );
 		$this->assertStringNotContainsString( 'Next match', $this->calendar() );

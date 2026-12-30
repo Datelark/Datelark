@@ -11,6 +11,7 @@
  */
 
 use Datelark\EventNavigation;
+use Datelark\Html;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,5 +22,5 @@ if ( '' === $datelark_links ) {
 }
 ?>
 <nav <?php echo get_block_wrapper_attributes( EventNavigation::nav_attributes() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by WordPress. ?>>
-	<?php echo $datelark_links; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped piece by piece in EventNavigation. ?>
+	<?php echo wp_kses( $datelark_links, Html::allowed() ); ?>
 </nav>

@@ -300,7 +300,17 @@ class ExtendingTest extends TestCase {
 		$this->assertSame( 'cal', $context['calendar_id'] );
 		$this->assertSame( 'month', $context['view'] );
 		$this->assertSame( Month::view_arg( 'cal' ), $context['view_arg'] );
-		$this->assertMatchesRegularExpression( '#<a class="datelark-month__view-link is-week" href="[^"]*datelark_view_cal=week[^"]*" rel="nofollow"[^>]*>Week</a>#', $html );
+		$this->assertMatchesRegularExpression(
+			'#' . self::tag_pattern(
+				'a',
+				array(
+					'class' => 'datelark-month__view-link is-week',
+					'href'  => '[^"]*datelark_view_cal=week[^"]*',
+					'rel'   => 'nofollow',
+				)
+			) . 'Week</a>#',
+			$html
+		);
 		$this->assertStringNotContainsString( 'No address', $html );
 		$this->assertSame( 5, substr_count( $html, 'datelark-month__view-link' ) ); // Month, List, Day, Summary, Week.
 		$this->assertStringContainsString( '>Month</a>', $html );
@@ -326,7 +336,17 @@ class ExtendingTest extends TestCase {
 		);
 
 		$html = do_blocks( '<!-- wp:datelark/month-calendar {"calendarId":"cal"} /-->' );
-		$this->assertMatchesRegularExpression( '#<a class="datelark-month__view-link is-week" href="[^"]*datelark_view_cal=week[^"]*"[^>]* data-wp-bind--href="state\.calendars\.cal\.weekUrl"#', $html );
+		$this->assertMatchesRegularExpression(
+			'#' . self::tag_pattern(
+				'a',
+				array(
+					'class'              => 'datelark-month__view-link is-week',
+					'href'               => '[^"]*datelark_view_cal=week[^"]*',
+					'data-wp-bind--href' => 'state\\.calendars\\.cal\\.weekUrl',
+				)
+			) . '#',
+			$html
+		);
 		$this->assertStringContainsString( 'datelark_view_cal=week', wp_interactivity_state( 'datelark/month' )['calendars']['cal']['weekUrl'] );
 		// It opens its own page: no action takes the click over.
 		$this->assertDoesNotMatchRegularExpression( '#is-week"[^>]*data-wp-on#', $html );

@@ -257,12 +257,30 @@ class MonthCalendarTest extends TestCase {
 		$this->event( 'Later', '2027-04-02 10:00:00', '2027-04-02 11:00:00' );
 		$html = $this->render();
 		// Nothing before February (this month): previous is disabled.
-		$this->assertMatchesRegularExpression( '/class="datelark-month__nav is-prev"[^>]*aria-disabled="true"/', $html );
+		$this->assertMatchesRegularExpression(
+			'#' . self::tag_pattern(
+				'a',
+				array(
+					'class'         => 'datelark-month__nav is-prev',
+					'aria-disabled' => 'true',
+				)
+			) . '#',
+			$html
+		);
 		$this->assertStringContainsString( 'datelark_month_cal=2027-03', $html );
 
 		$_GET['datelark_month_cal'] = '2027-04';
 		$html                       = $this->render();
-		$this->assertMatchesRegularExpression( '/class="datelark-month__nav is-next"[^>]*aria-disabled="true"/', $html );
+		$this->assertMatchesRegularExpression(
+			'#' . self::tag_pattern(
+				'a',
+				array(
+					'class'         => 'datelark-month__nav is-next',
+					'aria-disabled' => 'true',
+				)
+			) . '#',
+			$html
+		);
 	}
 
 	public function test_busy_day_links_to_the_list(): void {
@@ -360,7 +378,7 @@ class MonthCalendarTest extends TestCase {
 		$this->event( 'Morning class', '2027-02-08 09:00:00', '2027-02-08 10:00:00' );
 		$this->event( 'New retreat', '2027-02-08 12:00:00', '2027-02-10 12:00:00' );
 		$html = $this->render( array( 'maxPerDay' => 2 ) );
-		preg_match( '#<td[^>]*data-wp-context=\'{"day":"2027-02-08"}\'.*?</td>#s', $html, $cell );
+		preg_match( '#<td[^>]*data-wp-context=.\{"day":"2027-02-08"\}..*?</td>#s', html_entity_decode( $html ), $cell );
 		$this->assertMatchesRegularExpression( '#New retreat.*Morning class.*\+1 more#s', $cell[0] );
 		$this->assertStringNotContainsString( 'Two-week sale', $cell[0] );
 	}
@@ -421,7 +439,7 @@ class MonthCalendarTest extends TestCase {
 	public function test_day_numbers_lead_to_the_list_when_the_day_view_is_off(): void {
 		$this->event( 'Talk', '2027-02-12 10:00:00', '2027-02-12 11:00:00' );
 		$html = $this->render( array( 'views' => array( 'month', 'list' ) ) );
-		$this->assertSame( 1, preg_match_all( '#<a class="datelark-month__date" href="([^"]+)"[^>]*aria-label="([^"]+)"#', $html, $links ) );
+		$this->assertSame( 1, preg_match_all( '#<a(?=[^>]*\sclass="datelark-month__date")(?=[^>]*\shref="([^"]+)")(?=[^>]*\saria-label="([^"]+)")#', $html, $links ) );
 		$this->assertStringEndsWith( 'datelark_view_cal=list#datelark-cal-2027-02-12', html_entity_decode( $links[1][0] ) );
 		$this->assertStringContainsString( '1 event', $links[2][0] );
 

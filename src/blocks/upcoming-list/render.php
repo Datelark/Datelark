@@ -18,6 +18,7 @@ use Datelark\Clock;
 use Datelark\ContactPage;
 use Datelark\Details;
 use Datelark\Featured;
+use Datelark\Html;
 use Datelark\Occurrences;
 use Datelark\Permalinks;
 use Datelark\PostTypes;
@@ -115,7 +116,7 @@ if ( $datelark_box ) {
 		<h2><?php echo esc_html( $datelark_past ? __( 'Past events', 'datelark' ) : __( 'Upcoming events', 'datelark' ) ); ?></h2>
 	<?php endif; ?>
 	<?php if ( $datelark_box ) : ?>
-		<?php echo Search::form( $datelark_term, __( 'Search upcoming events', 'datelark' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Search::form(). ?>
+		<?php echo wp_kses( Search::form( $datelark_term, __( 'Search upcoming events', 'datelark' ) ), Html::allowed() ); ?>
 		<p role="status" data-wp-text="<?php echo esc_attr( 'state.lists.' . $datelark_key ); ?>"><?php echo esc_html( $datelark_result ); ?></p>
 		<?php // WordPress 6.9 swaps a region only when it has data-wp-interactive itself. ?>
 		<div data-wp-interactive="datelark/search" data-wp-router-region="<?php echo esc_attr( 'datelark/list-' . $datelark_key ); ?>">
@@ -137,7 +138,7 @@ if ( $datelark_box ) {
 			<ul class="datelark-list__summary">
 				<?php
 				foreach ( $datelark_entries as $datelark_entry ) {
-					echo SummaryView::line( $datelark_entry ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in SummaryView::line().
+					echo wp_kses( SummaryView::line( $datelark_entry ), Html::allowed() );
 				}
 				?>
 			</ul>
@@ -187,7 +188,7 @@ if ( $datelark_box ) {
 						<?php if ( $datelark_days ) : ?>
 							<?php // Several days: the first and the last, each with its own time, as on the event's page. ?>
 							<span class="datelark-list__when">
-								<span class="datelark-list__date"><?php echo Details::when_items( $datelark_row, $datelark_id )[0][1]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Details::when_items(). ?></span>
+								<span class="datelark-list__date"><?php echo wp_kses( Details::when_items( $datelark_row, $datelark_id )[0][1], Html::allowed() ); ?></span>
 								<?php if ( $datelark_all_day ) : ?>
 									<span class="datelark-list__time"><?php echo esc_html( $datelark_time ); ?></span>
 								<?php endif; ?>
@@ -206,7 +207,7 @@ if ( $datelark_box ) {
 						</a>
 						<?php
 						if ( $datelark_star ) {
-							echo Featured::label_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Featured::label_html().
+							echo wp_kses( Featured::label_html(), Html::allowed() );
 						}
 						?>
 						<?php
@@ -258,7 +259,7 @@ if ( $datelark_box ) {
 	<?php
 	// Venues and organizers have no feed of their own.
 	if ( ! $datelark_page_of && ( $attributes['showSubscribe'] ?? true ) ) {
-		echo Subscribe::html( Blocks::category_ids( $attributes['categories'] ?? array() ), $datelark_series ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Subscribe::html().
+		echo wp_kses( Subscribe::html( Blocks::category_ids( $attributes['categories'] ?? array() ), $datelark_series ), Html::allowed() );
 	}
 	?>
 </div>
