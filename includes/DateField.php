@@ -64,9 +64,16 @@ final class DateField {
 		$months = array();
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only navigation.
 		foreach ( wp_unslash( $_GET ) as $name => $value ) {
-			if ( is_string( $name ) && is_string( $value ) && ( Month::MONTH_ARG === $name || str_starts_with( $name, Month::MONTH_ARG . '_' ) ) && Permalinks::is_day( $value ) ) {
-				$months[ $name ] = substr( $value, 0, 7 );
+			if ( ! is_string( $name ) || ! is_string( $value ) || ! Permalinks::is_day( $value ) ) {
+				continue;
 			}
+			// Only argument names Datelark makes itself: the shared one, or one
+			// calendar's, whose ID is rebuilt the way the block builds it.
+			$calendar = Month::MONTH_ARG === $name ? '' : ( str_starts_with( $name, Month::MONTH_ARG . '_' ) ? substr( $name, strlen( Month::MONTH_ARG ) + 1 ) : null );
+			if ( null === $calendar || ( '' !== $calendar && Month::calendar_id( $calendar ) !== $calendar ) ) {
+				continue;
+			}
+			$months[ Month::month_arg( $calendar ) ] = substr( $value, 0, 7 );
 		}
 		if ( ! $months ) {
 			return;

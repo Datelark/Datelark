@@ -295,6 +295,17 @@ class DateFieldTest extends TestCase {
 		$this->visit( array( 'datelark_month' => '2090-03-14' ) );
 		$this->assertSame( '302 /calendar/?datelark_month=2027-04', $this->redirected() );
 
+		// Only names a calendar can have: anything else is not passed on.
+		$this->visit( array( 'datelark_month_<b>x' => '2027-03-14' ) );
+		$this->assertNull( $this->redirected() );
+		$this->visit(
+			array(
+				'datelark_month_Cal'  => '2027-03-14',
+				'datelark_month_cal2' => '2027-03-14',
+			)
+		);
+		$this->assertSame( '302 /calendar/?datelark_month_Cal=2027-03-14&datelark_month_cal2=2027-03', $this->redirected() );
+
 		$this->visit( array( 'datelark_month' => '2027-03-14' ), '//evil.example/' );
 		$this->assertSame( '302 /evil.example/?datelark_month=2027-03', $this->redirected() );
 	}

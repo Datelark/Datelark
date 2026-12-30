@@ -300,21 +300,15 @@ final class Abilities {
 	}
 
 	/**
-	 * Undoing a file import may delete events of others, as on the import screen.
+	 * Undoing any import, from a file or from The Events Calendar, deletes
+	 * copies that may be someone else's, as on the import screen.
 	 *
 	 * @param mixed $input Input.
 	 * @return true|\WP_Error
 	 */
 	public static function can_undo( $input = array() ) {
-		$allowed = ImportRest::can_import();
-		if ( true !== $allowed || '' === self::text( $input, 'import_id' ) ) {
-			return $allowed;
-		}
-		$type = get_post_type_object( PostTypes::EVENT );
-		if ( $type && current_user_can( $type->cap->delete_others_posts ) ) {
-			return true;
-		}
-		return new \WP_Error( 'datelark_file_undo', __( 'You may not delete the events of others, so you cannot undo an import.', 'datelark' ), array( 'status' => 403 ) );
+		unset( $input );
+		return ImportRest::can_undo();
 	}
 
 	/**

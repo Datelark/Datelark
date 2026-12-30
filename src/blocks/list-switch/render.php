@@ -10,6 +10,7 @@
  * @package Datelark
  */
 
+use Datelark\Html;
 use Datelark\Templates;
 
 defined( 'ABSPATH' ) || exit;
@@ -19,4 +20,4 @@ if ( '' === $datelark_link ) {
 	return;
 }
 $datelark_link = str_replace( '<p class="datelark-list-switch">', '<p ' . get_block_wrapper_attributes( array( 'class' => 'datelark-list-switch' ) ) . '>', $datelark_link );
-echo $datelark_link; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Templates::list_switch_html().
+echo wp_kses( $datelark_link, Html::allowed() );

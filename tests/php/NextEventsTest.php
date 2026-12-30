@@ -152,7 +152,16 @@ class NextEventsTest extends TestCase {
 			$this->listed( $html )
 		);
 		$this->assertStringContainsString( '1 December 9:00 am to 20 December 5:00 pm', $html );
-		$this->assertStringContainsString( '<li class="datelark-month__list-day" aria-current="date">', $html );
+		$this->assertMatchesRegularExpression(
+			'#' . self::tag_pattern(
+				'li',
+				array(
+					'class'        => 'datelark-month__list-day',
+					'aria-current' => 'date',
+				)
+			) . '#',
+			$html
+		);
 		$state = $this->state();
 		$this->assertSame( 'Upcoming events', $state['title'] );
 		$this->assertNull( $state['prev'] );
@@ -368,7 +377,7 @@ class NextEventsTest extends TestCase {
 		);
 		$html = $this->render( $busy );
 		$href = '/calendar/?datelark_view_cal=list&#038;datelark_day_cal=2027-12-10#datelark-cal-2027-12-10';
-		$this->assertSame( 2, substr_count( $html, 'href="' . $href . '"' ), 'The day number and "+2 more".' );
+		$this->assertSame( 2, substr_count( html_entity_decode( $html ), 'href="' . html_entity_decode( $href ) . '"' ), 'The day number and "+2 more".' );
 		$this->assertStringNotContainsString( 'datelark.invalid', $html );
 
 		// That address has the whole day, also what has ended.
@@ -601,7 +610,7 @@ class NextEventsTest extends TestCase {
 
 		$open = $this->render( array( 'layout' => 'open' ) );
 		$this->assertStringContainsString( 'is-layout-open', $open );
-		$this->assertMatchesRegularExpression( '#datelark-month__bar"><form class="datelark-search".*?</form><nav class="datelark-month__views"#s', $open );
+		$this->assertMatchesRegularExpression( '#datelark-month__bar">' . self::tag_pattern( 'form', array( 'class' => 'datelark-search' ) ) . '.*?</form>' . self::tag_pattern( 'nav', array( 'class' => 'datelark-month__views' ) ) . '#s', $open );
 		$this->assertTrue( wp_style_is( Blocks::OPEN_STYLE ) );
 
 		$plain = $this->render(

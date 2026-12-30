@@ -334,7 +334,7 @@ final class Details {
 			// not read as daily hours.
 			$when = sprintf(
 				/* translators: 1: first date, 2: last date of an event that runs over several days. */
-				__( '%1$s to %2$s', 'datelark' ),
+				esc_html__( '%1$s to %2$s', 'datelark' ),
 				self::date_and_time( $row->start_local, $date_format ),
 				self::date_and_time( $row->end_local, $date_format )
 			);
@@ -346,7 +346,7 @@ final class Details {
 		if ( $end_day > $start_day ) {
 			$date = sprintf(
 				/* translators: 1: first date, 2: last date of an event that runs over several days. */
-				__( '%1$s to %2$s', 'datelark' ),
+				esc_html__( '%1$s to %2$s', 'datelark' ),
 				$date,
 				self::time_tag( $end_local, Blocks::format_local( $end_local, $date_format ), true )
 			);

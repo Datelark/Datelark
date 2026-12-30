@@ -108,7 +108,7 @@ final class Schema {
 	 * @param array<string, mixed> $data Data.
 	 */
 	public static function json( array $data ): string {
-		return (string) wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP );
+		return (string) wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP );
 	}
 
 	/**

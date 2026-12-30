@@ -37,6 +37,21 @@ abstract class TestCase extends \WP_UnitTestCase {
 	 *
 	 * @param string $structure Permalink structure; '' for plain links.
 	 */
+	/**
+	 * A pattern for one opening tag with these attributes, in any order:
+	 * WordPress may print attributes sorted once it escapes the markup.
+	 *
+	 * @param string                     $tag        Tag name.
+	 * @param array<string, string|true> $attributes Name => pattern for the value, already in pattern syntax, or true for any value.
+	 */
+	protected static function tag_pattern( string $tag, array $attributes ): string {
+		$pattern = '<' . $tag . '\b';
+		foreach ( $attributes as $name => $value ) {
+			$pattern .= true === $value ? '(?=[^>]*\s' . $name . '[\s=>])' : '(?=[^>]*\s' . $name . '="' . $value . '")';
+		}
+		return $pattern . '[^>]*>';
+	}
+
 	protected function use_permalinks( string $structure = '/%postname%/' ): void {
 		$this->set_permalink_structure( $structure );
 		unregister_taxonomy( PostTypes::CATEGORY );

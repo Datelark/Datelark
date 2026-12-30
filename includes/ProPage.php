@@ -256,8 +256,8 @@ final class ProPage {
 				</strong>
 			</p>
 			<p class="datelark-pro__actions">
-				<a class="button button-primary button-hero" href="<?php echo esc_url( self::CHECKOUT_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'See plans and buy', 'datelark' ); ?><?php echo $new_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?></a>
-				<a class="button button-hero" href="<?php echo esc_url( self::LEARN_MORE_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Learn more', 'datelark' ); ?><?php echo $new_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?></a>
+				<a class="button button-primary button-hero" href="<?php echo esc_url( self::CHECKOUT_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'See plans and buy', 'datelark' ); ?><?php echo wp_kses_post( $new_tab ); ?></a>
+				<a class="button button-hero" href="<?php echo esc_url( self::LEARN_MORE_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Learn more', 'datelark' ); ?><?php echo wp_kses_post( $new_tab ); ?></a>
 			</p>
 			<p class="description"><?php esc_html_e( 'Checkout is run by Freemius, which handles payment, tax and your license. Nothing is sent from this site until you click.', 'datelark' ); ?></p>
 		</div>

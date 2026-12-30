@@ -91,7 +91,17 @@ class DayViewTest extends TestCase {
 		$this->event( 'Only event', '2027-02-12 10:00:00', '2027-02-12 11:00:00' );
 		$html = $this->render_day( '2031-07-04' );
 		$this->assertStringContainsString( 'Sunday, February 28, 2027', $html, 'A day after the last month with events is moved back.' );
-		$this->assertMatchesRegularExpression( '#class="datelark-month__nav is-next"[^>]*aria-disabled="true"#', $html, 'Nothing after the last allowed day.' );
+		$this->assertMatchesRegularExpression(
+			'#' . self::tag_pattern(
+				'a',
+				array(
+					'class'         => 'datelark-month__nav is-next',
+					'aria-disabled' => 'true',
+				)
+			) . '#',
+			$html,
+			'Nothing after the last allowed day.'
+		);
 	}
 
 	public function test_day_lists_all_day_first_then_by_time_with_labels(): void {
@@ -156,14 +166,25 @@ class DayViewTest extends TestCase {
 		$this->assertStringNotContainsString( 'datelark_month_cal', $html, 'Month and List open on this month: no month argument.' );
 		$this->event( 'March talk', '2027-03-03 19:00:00', '2027-03-03 20:00:00' );
 		$this->assertStringContainsString( 'datelark_month_cal=2027-03', $this->render_day( '2027-03-03' ), 'Month and List open on the day\'s month.' );
-		$this->assertMatchesRegularExpression( '#<a class="datelark-month__view-link" href="[^"]*datelark_view_cal=day[^"]*" rel="nofollow" aria-current="page"#', $html );
+		$this->assertMatchesRegularExpression(
+			'#' . self::tag_pattern(
+				'a',
+				array(
+					'class'        => 'datelark-month__view-link',
+					'href'         => '[^"]*datelark_view_cal=day[^"]*',
+					'rel'          => 'nofollow',
+					'aria-current' => 'page',
+				)
+			) . '#',
+			$html
+		);
 	}
 
 	public function test_empty_day_points_to_the_next_day_with_events(): void {
 		$this->event( 'Later talk', '2027-02-18 19:00:00', '2027-02-18 20:00:00' );
 		$html = $this->render_day( '2027-02-11' );
 		$this->assertStringContainsString( 'No events on this day.', $html );
-		$this->assertMatchesRegularExpression( '#<p class="datelark-day__next"><a href="[^"]*datelark_day_cal=2027-02-18[^"]*"[^>]*>Next day with events: Thursday, February 18</a>#', $html );
+		$this->assertMatchesRegularExpression( '#<p class="datelark-day__next">' . self::tag_pattern( 'a', array( 'href' => '[^"]*datelark_day_cal=2027-02-18[^"]*' ) ) . 'Next day with events: Thursday, February 18</a>#', $html );
 		$this->assertStringNotContainsString( DayView::URL_TOKEN, $html );
 	}
 
@@ -179,7 +200,19 @@ class DayViewTest extends TestCase {
 		$this->event( 'Two', '2027-02-02 12:00:00', '2027-02-02 13:00:00' );
 		$this->event( 'Three', '2027-02-02 14:00:00', '2027-02-02 15:00:00' );
 		$html = do_blocks( '<!-- wp:datelark/month-calendar {"calendarId":"cal"} /-->' );
-		$this->assertMatchesRegularExpression( '#<a class="datelark-month__date" href="[^"]*datelark_view_cal=day[^"]*datelark_day_cal=2027-02-02[^"]*" rel="nofollow" aria-label="Tuesday, February 2, 3 events" data-wp-on--click="actions.pick">#', $html );
+		$this->assertMatchesRegularExpression(
+			'#' . self::tag_pattern(
+				'a',
+				array(
+					'class'             => 'datelark-month__date',
+					'href'              => '[^"]*datelark_view_cal=day[^"]*datelark_day_cal=2027-02-02[^"]*',
+					'rel'               => 'nofollow',
+					'aria-label'        => 'Tuesday, February 2, 3 events',
+					'data-wp-on--click' => 'actions\\.pick',
+				)
+			) . '#',
+			$html
+		);
 		$this->assertStringContainsString( 'aria-label="Wednesday, February 3, no events"', $html );
 		$this->assertStringNotContainsString( DayView::URL_TOKEN, $html );
 	}

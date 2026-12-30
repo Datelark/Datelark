@@ -96,10 +96,10 @@ final class FileImportRest {
 			'/undo',
 			\WP_REST_Server::CREATABLE,
 			static function ( \WP_REST_Request $request ) {
-				$type = get_post_type_object( PostTypes::EVENT );
 				// Undo deletes events that may be someone else's.
-				if ( ! $type || ! current_user_can( $type->cap->delete_others_posts ) ) {
-					return new \WP_Error( 'datelark_file_undo', __( 'You may not delete the events of others, so you cannot undo an import.', 'datelark' ), array( 'status' => 403 ) );
+				$allowed = ImportRest::can_undo();
+				if ( true !== $allowed ) {
+					return $allowed;
 				}
 				return FileImport::undo( (string) $request['run'], (bool) $request['also_edited'] );
 			},

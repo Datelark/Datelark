@@ -223,15 +223,15 @@ class ShortcodesTest extends TestCase {
 		$first = new \DateTimeImmutable( 'first day of this month', $tz );
 		$open  = $first->modify( '+2 months' );
 		$html  = do_shortcode( '[datelark_calendar id="cal" date="' . $open->format( 'Y-m' ) . '"]' );
-		$title = static fn( $month ) => 'data-wp-text="state.calendars.cal.title">' . wp_date( 'F Y', $month->getTimestamp(), $tz ) . '<';
-		$this->assertStringContainsString( $title( $open ), $html );
+		$title = static fn( $month ) => '#' . self::tag_pattern( 'h2', array( 'data-wp-text' => 'state\\.calendars\\.cal\\.title' ) ) . preg_quote( wp_date( 'F Y', $month->getTimestamp(), $tz ), '#' ) . '<#';
+		$this->assertMatchesRegularExpression( $title( $open ), $html );
 
 		// The month before has an address, and so has this month: only the opening month needs none.
 		$this->assertStringContainsString( 'datelark_month_cal=' . $open->modify( '-1 month' )->format( 'Y-m' ), $html );
 		$_GET = array( 'datelark_month_cal' => $open->modify( '-1 month' )->format( 'Y-m' ) );
 		Shortcodes::reset();
 		$html = do_shortcode( '[datelark_calendar id="cal" date="' . $open->format( 'Y-m' ) . '"]' );
-		$this->assertStringContainsString( $title( $open->modify( '-1 month' ) ), $html );
+		$this->assertMatchesRegularExpression( $title( $open->modify( '-1 month' ) ), $html );
 		$this->assertStringContainsString( 'datelark_month_cal=' . $first->format( 'Y-m' ), $html );
 	}
 
