@@ -149,6 +149,9 @@ class AbilitiesTest extends TestCase {
 
 		// Importing itself stays open to the import right.
 		$this->assertSame( 200, rest_do_request( new \WP_REST_Request( 'GET', '/datelark/v1/import/tec' ) )->get_status() );
+
+		// The next test that asks REST something starts its own server, as it would alone.
+		$GLOBALS['wp_rest_server'] = null; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- WordPress's own global.
 	}
 
 	public function test_unknown_input_is_refused(): void {
