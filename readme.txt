@@ -5,7 +5,7 @@ Tags: events, calendar, event calendar, recurring events, ical
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.12.3
+Stable tag: 1.12.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -141,25 +141,20 @@ Datelark's code is free software under the GPL. The Datelark name and logo are n
 
 == Changelog ==
 
+= 1.12.4 =
+* Fixed: undoing an import now needs the right to delete other people's events, venues and organizers, not only the right to import. Administrators notice no difference.
+* Better: extra safety checks on what calendars print and on page addresses. Nothing looks different.
+
 = 1.12.3 =
 * Fixed: the event editor shows the times and days you typed, whatever time zone your computer is in. Before, it could show them hours off, or a day off. Saved events and your calendar were always right.
 * Fixed: on the page of one date of a repeating event, "Next dates" starts after that date. Before, it started from today.
-
-= 1.12.2 =
-* Fixed: the editor no longer shows the title and status of a repeating event, or of its separately edited dates, to a user who may edit one but not read the other. Visitors never saw these.
-
-= 1.12.1 =
-* Changed: Datelark's website and user guide moved to datelark.net, and its code to github.com/Datelark/Datelark. The links in the plugin lead there. The old addresses still work.
 
 Older versions and changes for developers are in changelog.txt.
 
 == Upgrade Notice ==
 
+= 1.12.4 =
+A security fix for sites where people other than administrators may import events. Nothing changes in your calendar.
+
 = 1.12.3 =
 Fixes wrong times and dates shown in the event editor when your computer is not on UTC. Saved events were always right.
-
-= 1.12.2 =
-A small privacy fix for sites where several people edit events. Nothing changes in your calendar.
-
-= 1.12.1 =
-New website address, datelark.net. Nothing changes in your calendar.
