@@ -561,6 +561,19 @@ parts of the venue out: `'directions'`, `'map'` (from 1.5), `'phone'`,
 `'website'`. `$repeats` (from 1.5) adds how the event repeats to the compact
 details, as on /events/; the full ones always say it.
 
+## Allowed HTML
+
+### `datelark_allowed_html` (filter, from 1.12.4)
+
+The calendar, list, event details, event navigation and past events link blocks print their HTML through `wp_kses()`. Tags and attributes allowed in post content pass, and so do the forms, buttons, `time`, `iframe` and `data-*` attributes Datelark's own markup uses. Anything else your code adds, for example in `datelark_event_details_rows`, is removed unless you allow it here. The list is the one `wp_kses()` takes, and it is asked for once per request.
+
+```php
+add_filter( 'datelark_allowed_html', function ( array $tags ) {
+	$tags['meter'] = array( 'value' => true, 'min' => true, 'max' => true );
+	return $tags;
+} );
+```
+
 ## Block bindings
 
 ### `datelark_binding_fields` (filter)

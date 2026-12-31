@@ -7,6 +7,12 @@ sidebar:
 
 ## Datelark (free)
 
+### 1.12.4
+
+- **Fixed:** undoing an import now needs the right to delete other people's events, venues and organizers, not only the right to import. Administrators notice no difference.
+- **Better:** extra safety checks where calendars and events are shown, for translated texts and for page addresses. Nothing looks different.
+- **For developers:** the calendar, list, event details and event navigation blocks print their HTML through `wp_kses()`. An add-on that puts its own tags in them can allow those with the new filter `datelark_allowed_html`.
+
 ### 1.12.3
 
 - **Fixed:** the event editor shows the times and days you typed, whatever time zone your computer is in. Before, it could show them hours off, or a day off. Saved events and your calendar were always right.
