@@ -155,6 +155,3 @@ Older versions and changes for developers are in changelog.txt.
 
 = 1.12.4 =
 A security fix for sites where people other than administrators may import events. Nothing changes in your calendar.
-
-= 1.12.3 =
-Fixes wrong times and dates shown in the event editor when your computer is not on UTC. Saved events were always right.
