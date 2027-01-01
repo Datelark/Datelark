@@ -1,4 +1,4 @@
-=== Datelark ===
+=== Datelark – Event Calendar with Recurring Events ===
 Contributors: saidimou
 Donate link: https://datelark.net/donate
 Tags: events, calendar, event calendar, recurring events, ical
@@ -9,15 +9,15 @@ Stable tag: 1.12.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A light events calendar made for the block editor: repeating events, month, list, day and summary views, and calendar feeds.
+Event calendar for the block editor with free recurring events, month, list and day views, calendar feeds and CSV and .ics import.
 
 == Description ==
 
-Datelark is an events calendar built for the block editor. It adds events, venues and organizers to your site and shows them with blocks that take your theme's colors and fonts.
+Datelark is an event calendar built for the block editor, and recurring events are free. It adds events, venues and organizers to your site and shows them with blocks that take your theme's colors and fonts.
 
-Documentation: [the Datelark user guide](https://datelark.net/docs/) explains every screen and block.
+The [user guide](https://datelark.net/docs/) explains every screen and block.
 
-= Events that repeat =
+= Recurring events =
 
 * Repeat daily, weekly, monthly or yearly, with end dates, skipped dates and extra dates
 * Change one date, or that date and all later ones, without touching the rest
@@ -61,7 +61,7 @@ No page builder, no notices outside Datelark's own screens, no tracking. The cal
 
 = Datelark Pro =
 
-Datelark is complete on its own and stays free. Datelark Pro is a separate plugin, sold by the Datelark team, that adds a week view, a photo view, a filter bar, a public event submission form and custom fields. See Datelark > Get Pro.
+Datelark is complete on its own and stays free. Datelark Pro is a separate plugin, sold by the Datelark team, that adds a week view, a photo view, related events, a filter bar, a public event submission form and custom fields. See Datelark > Get Pro.
 
 == Installation ==
 
@@ -78,7 +78,7 @@ Until Datelark is listed on WordPress.org, download datelark.zip from [GitHub](h
 
 = Where is the documentation? =
 
-In the [Datelark user guide](https://datelark.net/docs/).
+In the [user guide](https://datelark.net/docs/).
 
 = Can I move my events from another calendar plugin? =
 
@@ -92,7 +92,7 @@ Yes. Put `[datelark_calendar]` or `[datelark_events]` in a classic editor page, 
 
 = How are time zones handled? =
 
-Each event has its own time zone, set in the Event details panel; it starts with your site's time zone. Dates are shown in the event's time zone. Calendar apps get the exact moment, so visitors see the right local time.
+Each event has its own time zone, set in the Event details panel; it starts with your site's time zone. Dates are shown in the event's time zone. Calendar apps get the exact moment, so visitors see the right time.
 
 = How do visitors subscribe to my calendar? =
 

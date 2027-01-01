@@ -159,27 +159,32 @@ final class ProPage {
 	 */
 	public static function pro_features(): array {
 		return array(
-			'week'   => array(
+			'week'    => array(
 				'icon'  => 'dashicons-calendar',
 				'title' => __( 'Week view', 'datelark' ),
 				'text'  => __( 'Seven days side by side, with the times of each event. On phones it becomes a day-by-day list.', 'datelark' ),
 			),
-			'photo'  => array(
+			'photo'   => array(
 				'icon'  => 'dashicons-format-gallery',
 				'title' => __( 'Photo view', 'datelark' ),
 				'text'  => __( 'A grid of event cards led by each featured image, for events that look as good as they sound.', 'datelark' ),
 			),
-			'filter' => array(
+			'filter'  => array(
 				'icon'  => 'dashicons-filter',
 				'title' => __( 'Filter bar', 'datelark' ),
 				'text'  => __( 'Visitors combine category, venue, dates and your own fields, with or without a search, and can share the result as a link.', 'datelark' ),
 			),
-			'submit' => array(
+			'related' => array(
+				'icon'  => 'dashicons-networking',
+				'title' => __( 'Related events', 'datelark' ),
+				'text'  => __( 'Under each event, show others that share its category, series or venue.', 'datelark' ),
+			),
+			'submit'  => array(
 				'icon'  => 'dashicons-edit-page',
 				'title' => __( 'Event submission form', 'datelark' ),
 				'text'  => __( 'Visitors suggest events from a form on your site. Each one waits for your approval before it appears.', 'datelark' ),
 			),
-			'fields' => array(
+			'fields'  => array(
 				'icon'  => 'dashicons-forms',
 				'title' => __( 'Custom fields', 'datelark' ),
 				'text'  => __( 'Add your own event fields, such as age range or dress code, and show them with the event details.', 'datelark' ),
@@ -198,7 +203,7 @@ final class ProPage {
 		?>
 		<div class="wrap datelark-pro">
 			<h1><?php esc_html_e( 'Datelark Pro', 'datelark' ); ?></h1>
-			<p class="about-description"><?php esc_html_e( 'Datelark Pro is a separate plugin that adds more calendar views, a filter bar, an event submission form and custom fields.', 'datelark' ); ?></p>
+			<p class="about-description"><?php esc_html_e( 'Datelark Pro is a separate plugin that adds more calendar views, related events, a filter bar, an event submission form and custom fields.', 'datelark' ); ?></p>
 
 			<h2><?php esc_html_e( 'Free and Pro', 'datelark' ); ?></h2>
 			<table class="widefat striped datelark-pro__compare">
